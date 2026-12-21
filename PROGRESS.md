@@ -9,6 +9,10 @@ Last updated 2026-12-21. Version 1.0.0. **R1, R2 and R3 are built. 178 automated
 3. On the https address run: T01, two tabs (T13), page layout in both languages and widths, camera and gallery, PDF, print, storage type in Backup and storage (SQLite (OPFS) expected), backup and restore, developer tools check for T17. Write results into `docs/TEST-RESULTS.md`.
 4. On a phone: T34 and the device table. Only then consider switching on share reception.
 
+## Files
+
+`release/BuildPocket-site.zip` is the finished site for upload. `release/BuildPocket-source.zip` is the exact source. The shared folder that holds this project adds data to loose pictures and videos, so the icons and test pictures lying in it differ from the originals: build and test from the source package.
+
 ## Decisions
 
 - Documents, tests and code are in English; the interface is English first, Urdu in Settings.
