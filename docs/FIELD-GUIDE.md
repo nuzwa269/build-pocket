@@ -1,0 +1,39 @@
+# Field guide
+
+**Save first, sort later.** Press Add. Inside a room it saves to that room; from Home it goes to the Inbox. The target is always shown above Save.
+
+**Drawings.** One sheet per number (A-02), revisions under it. An imported revision is a draft until you press Issue for work. The earlier one then shows a red Superseded banner, and measurements and estimates taken from it are marked for review.
+
+**Measurements.** Write what you read: `5 ft 7 1/2 in`, `1714.5 mm`. Leave a reading empty when it is not measured; empty is not zero. If readings differ, you choose the working dimension and give a reason. Marla and kanal need a named local size in Settings first.
+
+**Client choice is not approval.** Liking a design selects it. Production needs a recorded approval and final measurements.
+
+**Money.** Client payment, paid expense, supplier bill and bill payment are separate entries. Paying a bill does not add a second cost. Mistakes are corrected with Reverse.
+
+**Client files.** Client view and the client copy of a quotation contain only what you ticked. Hand over the file, not your unlocked phone.
+
+**Video.** Never stored. The temporary view ends after 15 minutes (1 to 60 in the same page), when you leave it, or when the screen turns off.
+
+**Calculations** use only what you enter. There is no structural or safety advice.
+
+## Backup
+
+1. Backup and storage, **Save backup file**. You get `BuildPocket-YYYY-MM-DD.bpdb`.
+2. Copy it to another device or drive. The file is not locked: anyone who has it can read it.
+3. **Verify a backup** and choose the copied file. Only this sets Last verified backup.
+
+The app reminds you after 7 days or 50 changes. An older file never updates itself.
+
+## Recovery
+
+**New, lost or cleared device**
+1. Open the same web address (install it if you want).
+2. Backup and storage, **Choose a .bpdb or .bpp file**.
+3. Look at the counts, then **Replace everything**. The file is checked completely first. If anything fails, what is on the device stays as it was.
+4. Open one project, one photo and one drawing to confirm.
+
+**Restored the wrong file.** Backup and storage, Earlier copy on this device, **Go back to it**.
+
+**Add one project to a device that already has records.** Open the `.bpp` or `.bpdb` and choose **Merge into this device**. Differences are shown one by one; nothing is overwritten without a choice.
+
+**The app shows a recovery page.** It does not start empty and deletes nothing. Try again first, then Save a rescue file if offered, then restore from a backup.

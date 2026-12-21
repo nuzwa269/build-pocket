@@ -1,0 +1,77 @@
+# Test results
+
+Run on 2026-12-21, version 1.0.0. Synthetic data only.
+
+**Environment.** Linux container, Node 22.24, Vitest 5, real SQLite WASM engine (in memory in place of OPFS), fake-indexeddb for IndexedDB, jsdom for the screens, a small stand-in for the service worker scope. Pictures on canvas are replaced by a stand-in in the screen tests; the file inspection code is the real one.
+
+**What this environment is not.** It is not a browser and not a phone. This workspace's browser cannot open local addresses, and there is no https address yet. So nothing below proves OPFS, installation, offline relaunch, camera, share sheet, printing or layout in a real browser. Those are listed as untested or blocked. No simulated screen is called a phone.
+
+Totals: 178 automated tests, 178 passed, 0 failed. Two benchmark tests run on request. Lint and type check clean. `npm audit`: 0 known vulnerabilities.
+
+Repeat: `npm run check`. Benchmark: `BENCH=1 npx vitest run tests/bench.test.tsx`.
+
+| ID | Status | What was run and seen | Evidence | Still open |
+|---|---|---|---|---|
+| T01 | **blocked** | Worker caches exactly the listed files and answers app addresses with the network gone; saved data returns after a restart of the engine | `sw.test.ts`, `storage.test.ts` | Install, network off, close and reopen in a real browser needs an https address |
+| T02 | passed | Clipboard denied: message, typing and saving work; gallery file saved | `ui-basic.test.tsx` | Real permission prompts |
+| T03 | passed | Two rooms, then Home: targets Kitchen, Bedroom, Inbox | `ui-basic.test.tsx` | |
+| T04 | passed | Same id after assigning; one link; no copy | `ui-basic.test.tsx`, `domain.test.ts` | |
+| T05 | passed | Urdu device starts in English; draft, records and choice survive switching and reopening; every page and dialog opened in Urdu with no English wording left | `ui-basic`, `ui-pages`, `crawl1-4`, `i18n` | Reopening offline in a browser (T01) |
+| T06 | passed | 2 selected, 1 moves, 1 protected stays, restore works | `ui-basic.test.tsx` | |
+| T07 | passed | Removing one link keeps the photo in the other project; bytes go only after the last reference is purged | `domain`, `storage` | |
+| T08 | passed | Marks drawn before and after a 90° turn land on the turned positions; SHA-256 of the original unchanged | `ui-basic.test.tsx` | Look at a real exported picture |
+| T09 | passed | B current until C is issued; nothing current after C is withdrawn | `domain`, `scenarios` | |
+| T10 | passed | 5 ft 7½ in = 1714.5 mm, exact fraction 3429/2, round trip | `core`, `scenarios` | |
+| T11 | passed | Area as length and marla without a named size refused with a hint | `core.test.ts` | |
+| T12 | passed | Cutting list and estimate marked; old revisions unchanged | `domain`, `scenarios` | |
+| T13 | passed | Older save refused; both texts kept; Compare and Save a copy used; two windows through one writer | `storage`, `host`, `ui-basic` | Two real browser tabs |
+| T14 | passed | PDF stored; two videos (one named .jpg) not stored | `ui-basic`, `media` | |
+| T15 | passed | 11 video formats under picture names refused at files, drop, share, engine and restore; paste and camera use the same check | `media`, `storage`, `sw`, `ui-shell` | |
+| T16 | passed | Hidden page, leaving, expiry, sleep with a frozen clock, clock moved back: player removed, address revoked | `media`, `ui-basic` | Real lock and resume on a phone |
+| T17 | passed | Stores, session and local storage, export and requests hold no video bytes or name | `storage`, `ui-basic`, `sw` | Browser developer tools check |
+| T18 | passed | Backup with a video refused before any write; active data identical | `storage.test.ts` | |
+| T19 | passed | SQLite to IndexedDB and back: counts, digests, settings, trash, links equal | `storage`, `scenarios` | OPFS file storage in a browser |
+| T20 | passed | One-project file has no other project, price or private note | `storage.test.ts` | |
+| T21 | passed | Damaged file, full storage, interruption, cancel: active data usable, no success message | `storage.test.ts` | |
+| T22 | passed | Second merge changes nothing | `storage.test.ts` | |
+| T23 | passed | Unsaved edit returns after reload; new version waits for permission and is held by edits and exports | `ui-basic`, `sw`, `offline` | Real update on a live site |
+| T24 | passed | 18.7 m², 13 boxes | `domain`, `scenarios` | |
+| T25 | passed | Issued quotation and rate unchanged | `domain.test.ts` | |
+| T26 | passed | 115.50, steps listed | `domain.test.ts` | |
+| T27 | passed | 400,000 and 90,000 shown apart | `domain.test.ts` | |
+| T28 | passed | One cost, one payment | `domain.test.ts` | |
+| T29 | passed | Three remain, whatever was paid | `domain.test.ts` | |
+| T30 | passed | Not placed side by side with 3 mm saw cut | `domain.test.ts` | |
+| T31 | passed | Turned placement refused by the layout and by the separate check | `domain.test.ts` | |
+| T32 | passed | Screen, PDF, XLSX and CSV searched for costs, supplier, private notes, hidden design, ids, location data: none found | `ui-docs.test.tsx` | |
+| T33 | passed | Mixed text identical after search, export and restore; direction and focus set | `ui-docs`, `ui-shell`, `look` | "No clipped actions" needs eyes on a real screen |
+| T34 | **untested** | Both scenarios run through the screens and restored on the other storage type, but not on a phone | `scenarios.test.tsx` | A physical phone |
+| T35 | passed | `dist` searched: no records, backups, maps, test data or outside addresses except Maps and WhatsApp links that open on request | `dist.test.ts` | |
+| T36 | passed | Unsupported file explained, nothing half-saved; refused save is not counted as a backup | `ui-docs.test.tsx` | Real share sheet |
+| T37 | passed | English by default under the Urdu interface, Urdu for one document, stored file byte-identical | `ui-docs.test.tsx` | |
+
+## Also checked
+
+- Every page in the narrow and the wide layout, in both languages: opens without an error, every control has a name.
+- Every enabled control in the page area of the narrow layout, and every entry of the wide menus, pressed once: each one does something.
+- Theme colors: at least 4.5:1 in light and dark, 7:1 in high contrast.
+- Addresses, headers and missing files over HTTP with the rules of `vercel.json` on a local server. Vercel itself: not run.
+
+## Speed
+
+On the container above, no browser, no phone (`docs/benchmark.json`): search in 10,000 text clips 3 ms, typing a search and drawing the page 68 ms, saving a note 6 ms (all p95). With 100,000 records: opening 0.8 s, search 148 ms, saving 21 ms, export 1.4 s. The targets of the requirements are for a real phone and a laptop browser and are **not measured** yet.
+
+## Devices
+
+| Device | Browser mode | Installed | Notes |
+|---|---|---|---|
+| Android phone, Chrome | untested | untested | |
+| iPhone, Safari | untested | untested | |
+| Computer, Edge or Chrome | untested | untested | |
+
+## Known limits
+
+- PDF export draws Latin, Arabic script and Urdu. Chinese and some other scripts are named in a warning; Print uses the device's fonts instead.
+- Receiving shares from other apps is switched off until it is tried on a phone (`docs/SETUP.md`).
+- HEIC photos are converted only where the browser can open them. DWG and SketchUp files cannot be checked and are refused; add a PDF.
+- XLSX and CSV give the figures, not live formulas.
