@@ -32,13 +32,13 @@ export async function open(adapter: 'sqlite' | 'idb' = 'sqlite', o: { setup?: bo
   history.replaceState({}, '', `/app/${o.path ?? ''}`); resetRoute(); let b = await boot(); if (o.setup !== false && !b.repo.settings.setupDone) { const x = b.repo.tx(); x.settings({ setupDone: true }); await x.commit(); }
   const show = () => render(<Shell repo={b.repo} codec={fakeCodec} fonts={fonts} saver={saver} />); let v = show();
   const ui = {
-    env: e, saved, saver, get repo() { return b.repo; }, get engine() { return b.engine; }, get client() { return b.client; }, get root() { return v.container; },
+    env: e, saved, saver, get repo(): Repo { return b.repo; }, get engine(): Engine { return b.engine; }, get client(): Client { return b.client; }, get root(): HTMLElement { return v.container; },
     /** Closes the page and starts it again on the same stored data. */
-    async reload(path?: string) { v.unmount(); cleanup(); if (path !== undefined) history.replaceState({}, '', `/app/${path}`); resetRoute(); b = await boot(); v = show(); await ui.settle(); },
-    async settle() { await act(async () => { await new Promise((r) => setTimeout(r, 15)); }); },
+    async reload(path?: string): Promise<void> { v.unmount(); cleanup(); if (path !== undefined) history.replaceState({}, '', `/app/${path}`); resetRoute(); b = await boot(); v = show(); await ui.settle(); },
+    async settle(): Promise<void> { await act(async () => { await new Promise((r) => setTimeout(r, 15)); }); },
     top(): HTMLElement { const d = [...document.querySelectorAll<HTMLElement>('[role=dialog]')]; return d.length ? d[d.length - 1]! : (document.querySelector('.shell, .wide') ?? document.body) as HTMLElement; },
-    async go(p: string) { await act(async () => { go(p); }); await ui.settle(); },
-    btn(name: string | RegExp, n = 0, root = ui.top()) { const l = within(root).queryAllByRole('button', { name }); if (!l[n]) throw new Error(`No button ${name}. There are: ${within(root).queryAllByRole('button').map((x) => x.getAttribute('aria-label') ?? x.textContent).join(' | ')}`); return l[n] as HTMLButtonElement; },
+    async go(p: string): Promise<void> { await act(async () => { go(p); }); await ui.settle(); },
+    btn(name: string | RegExp, n = 0, root: HTMLElement = ui.top()): HTMLButtonElement { const l = within(root).queryAllByRole('button', { name }); if (!l[n]) throw new Error(`No button ${name}. There are: ${within(root).queryAllByRole('button').map((x) => x.getAttribute('aria-label') ?? x.textContent).join(' | ')}`); return l[n] as HTMLButtonElement; },
     async click(name: string | RegExp, n = 0, root?: HTMLElement) { const b2 = ui.btn(name, n, root ?? ui.top()); expect(b2.disabled, `button ${name} is disabled`).toBe(false); await act(async () => { fireEvent.click(b2); }); await ui.settle(); },
     field(label: string, n = 0): HTMLInputElement { const l = [...ui.top().querySelectorAll('label.f')].filter((x) => x.querySelector('span')?.textContent?.replace(/ \*$/, '').replace(/ \([A-Z]{3}\)$/, '') === label); const el = l[n]?.querySelector<HTMLInputElement>('input,textarea,select'); if (!el) throw new Error(`No field ${label}. There are: ${[...ui.top().querySelectorAll('label.f')].map((x) => x.querySelector('span')?.textContent).join(' | ')}`); return el; },
     async fill(label: string, v2: string, n = 0) { const el = ui.field(label, n); await act(async () => { fireEvent.change(el, { target: { value: v2 } }); fireEvent.blur(el); }); },

@@ -393,7 +393,7 @@ export const ur: Record<string, string> = {
   "Choose the bill that this pays.": "وہ بل چنیں جس کی یہ ادائیگی ہے۔",
   "This is more than the open amount of the bill.": "یہ بل کی باقی رقم سے زیادہ ہے۔",
   "This is more than was received.": "یہ وصول شدہ رقم سے زیادہ ہے۔",
-  "Check this size: {value}": "یہ سائز دوبارہ دیکھیں: {value}",
+  "Check this size: {value}. Write the unit too, for example 18 mm.": "یہ سائز دوبارہ دیکھیں: {value}۔ اکائی بھی لکھیں، جیسے 18 mm۔",
   "Add at least one part first.": "پہلے کم از کم ایک حصہ شامل کریں۔",
   "Confirm how the edging changes the cut size.": "تصدیق کریں کہ ایجنگ سے کٹائی کا سائز کیسے بدلتا ہے۔",
   "The measurement for {piece} is not final or was revised.": "{piece} کی پیمائش حتمی نہیں یا بدل چکی ہے۔",
