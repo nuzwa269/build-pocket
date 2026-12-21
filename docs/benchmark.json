@@ -1,0 +1,14 @@
+{
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "node": "v22.24.0",
+  "environment": "jsdom + SQLite WASM in memory, no browser",
+  "load10k": 100,
+  "search10kP95ms": 3.2,
+  "saveTextP95ms": 6.4,
+  "typeAndRenderP95ms": 68.1,
+  "load100kMs": 837,
+  "search100kP95ms": 147.5,
+  "save100kP95ms": 21,
+  "export100kMs": 1432,
+  "export100kMB": 3.6
+}

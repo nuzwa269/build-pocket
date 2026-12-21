@@ -6,6 +6,7 @@ import type { Preview } from '../../storage/engine';
 import type { Resolution } from '../../backup/merge';
 import { projectName } from '../../domain/repo';
 import { localDate } from '../../core/text';
+import { offline } from '../offline';
 import { TYPE_LABEL } from '../../domain/presets';
 import { titleOf } from './home';
 import { fileName } from './clips';
@@ -17,7 +18,7 @@ export function DataPage() {
   const app = useApp(), { repo, t, run, toast, save, ask, fail } = app; const r = useRoute(); const [info, setInfo] = useState<StorageInfo | null>(null), [pers, setPers] = useState<boolean | null>(null), [busy, setBusy] = useState<{ op: string; label: string; done: number; total: number } | null>(null), [pv, setPv] = useState<Preview | null>(null), [pid, setPid] = useState(r.query.get('project') ?? ''), [verified, setVerified] = useState<string | null>(null), [mode, setMode] = useState<'verify' | 'open'>('open'); const pick = useRef<HTMLInputElement>(null); const m = repo.marks;
   const refresh = () => { void repo.client.storage().then(setInfo).catch(() => {}); void navigator.storage?.persisted?.().then(setPers).catch(() => {}); }; useEffect(refresh, [repo, repo.version]);
   useEffect(() => repo.client.subscribe((e) => { if (e.t === 'progress') setBusy((b) => (b && b.op === e.op ? { ...b, done: e.done, total: e.total } : b)); }), [repo]);
-  const work = async <T,>(label: string, fn: (o: string) => Promise<T>) => { const o = op(); setBusy({ op: o, label, done: 0, total: 0 }); try { return await fn(o); } catch (e) { fail(e); return undefined; } finally { setBusy(null); refresh(); } };
+  const work = async <T,>(label: string, fn: (o: string) => Promise<T>) => { const o = op(); offline.hold(true); setBusy({ op: o, label, done: 0, total: 0 }); try { return await fn(o); } catch (e) { fail(e); return undefined; } finally { offline.hold(false); setBusy(null); refresh(); } };
   const exportFull = () => work(t('Making the backup file'), async (o) => { const { blob, manifest } = await repo.client.exportFile({ kind: 'full' }, o); const ok = await save(blob, `BuildPocket-${localDate()}.bpdb`); if (!ok) { toast(t('The file was not saved. This does not count as a backup.')); return; } repo.marks = await repo.client.noteExport(manifest.revision, 'full'); await repo.refreshMarks(); toast(t('Backup file made. Copy it somewhere else, then check it with Verify.')); });
   const exportProject = () => work(t('Making the project file'), async (o) => { const p = repo.get('project', pid)!; const { blob } = await repo.client.exportFile({ kind: 'project', projectId: pid }, o); if (await save(blob, fileName({ title: `${p.d.number} ${p.d.title} ${localDate()}`, ext: 'bpp' }))) toast(t('Project file made. It is not a full backup.')); });
   const open = async (f: File | undefined, how: 'verify' | 'open') => { if (!f) return; setVerified(null); const x = await work(t('Checking the file'), (o) => repo.client.inspect(f, o)); if (!x) return; await repo.refreshMarks(); if (how === 'verify') { const c = x.manifest.counts; setVerified(t('The file is complete: {n} records, {m} photos and files, made on {d}.', { n: Object.values(c).reduce((a, b) => a + b, 0), m: x.manifest.assets, d: x.manifest.createdAt.slice(0, 10) }) + (x.sameDataset ? '' : ` ${t('It belongs to another data set.')}`)); } else setPv(x); };
