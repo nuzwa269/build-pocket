@@ -58,7 +58,7 @@ export class Repo {
   nextNumber(kind: 'P' | 'W' | 'Q'): string {
     const type: RecType = kind === 'P' ? 'project' : kind === 'W' ? 'order' : 'quote';
     const used = new Set([...(this.#types.get(type)?.values() ?? [])].map((r) => (r.d as { number: string }).number));
-    let n = used.size + 1; let s = ''; do s = `${kind}-${String(n++).padStart(3, '0')}`; while (used.has(s)); return s;
+    let n = used.size + 1; let s: string; do s = `${kind}-${String(n++).padStart(3, '0')}`; while (used.has(s)); return s;
   }
   /** Everything that refers to a record, for the trash page and before a purge. */
   dependents(id: string): Row[] { const out: Row[] = []; for (const r of this.rows.values()) if (r.id !== id && r.type !== 'history' && refsOf(r.d).has(id)) out.push(r); return out; }
@@ -97,7 +97,7 @@ export class Tx {
     const p = (r.d as { projectId?: string }).projectId;
     for (const h of this.repo.rows.values()) if (h.type === 'history' && (h.d as { targetId: string }).targetId === id) { this.#puts.delete(h.id); this.#dels.add(h.id); }
     this.#puts.delete(id); this.#dels.add(id);
-    if (r.type !== 'link' || true) this.create('tomb', { of: id, ofType: r.type, ...(p && this.repo.rows.has(p) && !this.#dels.has(p) ? { projectId: p } : {}) });
+    this.create('tomb', { of: id, ofType: r.type, ...(p && this.repo.rows.has(p) && !this.#dels.has(p) ? { projectId: p } : {}) });
   }
   remove(id: string) { this.purge(id); }
   asset(a: { digest: string; mime: string; bytes: Uint8Array }) { this.#assets.set(a.digest, { digest: a.digest, mime: a.mime, bytes: a.bytes }); return a.digest; }

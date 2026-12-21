@@ -11,7 +11,7 @@ export function toCsv(d: Doc): Blob {
   for (const t of tables(d)) { out.push('', q(t.name), t.cols.map((c) => q(c.label)).join(','), ...t.rows.map((r) => r.map(q).join(',')), ...(t.foot ?? []).map((r) => r.map(q).join(','))); }
   return new Blob(['\uFEFF', out.join('\r\n')], { type: 'text/csv;charset=utf-8' });
 }
-// eslint-disable-next-line no-control-regex
+ 
 const x = (s: string) => s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const colName = (i: number): string => (i >= 26 ? colName(Math.floor(i / 26) - 1) : '') + String.fromCharCode(65 + (i % 26));
 export async function toXlsx(d: Doc): Promise<Blob> {

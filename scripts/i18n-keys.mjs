@@ -15,7 +15,7 @@ export function keys(root) {
       if (ts.isJsxAttribute(n) && /^(label|l)$/.test(n.name.getText()) && n.initializer && ts.isStringLiteral(n.initializer)) add(n.initializer.text, file);
       if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && /^(ERR|REJECT|STATUS|STAGE|SELECTION|PSTATUS|ZKIND|ROLE|REVSTATUS|CLIPKIND|SOURCE|TYPE_LABEL|FOLDERS|CATEGORIES|KIND|TXN|FLAG|APPROVAL|COLORS|L|TABS)$/.test(n.name.text) && n.initializer) { const all = (x) => { if (ts.isStringLiteral(x) && !ts.isPropertyAssignment(x.parent)?.name && !(ts.isPropertyAssignment(x.parent) && x.parent.name === x)) { if (/^[A-Z{]|^\{/.test(x.text)) add(x.text, file); } ts.forEachChild(x, all); }; all(n.initializer); }
       if (/shell\.tsx$/.test(file) && ts.isStringLiteral(n) && /^[A-Z][a-z]/.test(n.text) && !/^(Alt|Files|Enter|Escape|Arrow)/.test(n.text)) add(n.text, file);
-      if (/settings\.tsx$|calc\.ts$|build\.ts$|present\.tsx$|offline\.ts$|parties|materials\.tsx$|people\.tsx$|designs\.tsx$|estimates\.tsx$|money\.tsx$|diary\.tsx$|annotate\.tsx$|clips\.tsx$/.test(file) && ts.isStringLiteral(n) && /^[A-Z][a-z]+(?: |$|,)/.test(n.text) && !ts.isImportDeclaration(n.parent) && !(ts.isLiteralTypeNode(n.parent))) add(n.text, file);
+      if (/src\/ui\/|i18n\/errors\.ts$|calc\.ts$|build\.ts$/.test(file) && ts.isStringLiteral(n) && /^[A-Z][a-z]+(?: |$|,|\.)/.test(n.text) && !ts.isImportDeclaration(n.parent) && !ts.isLiteralTypeNode(n.parent)) add(n.text, file);
       ts.forEachChild(n, visit);
     };
     visit(sf);

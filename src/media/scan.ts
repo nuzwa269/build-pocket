@@ -38,7 +38,7 @@ export function indexOf(b: Uint8Array, needle: string, from = 0): number {
 
 const IMAGE_BRANDS = new Set(['heic', 'heix', 'heim', 'heis', 'mif1', 'avif', 'mif2', 'miaf']);
 const SEQ_BRANDS = new Set(['hevc', 'hevx', 'msf1', 'avis']);
-const BRAND = /^(?:isom|iso[2-9a-c]|mp4[12v]|avc1|M4[VPAB] |qt  |3g[pges2][0-9a-z]|3g2[a-c]|dash|msdh|msix|mmp4|MSNV|NDS[CHMPSX]|F4[VPAB] |f4v |ndsc|hvc1|dby1|XAVC|CAEP|crx |mj[ps]2|KDDI|M4V[HP]|cmf[cs2])$/;
+const BRAND = /^(?:isom|iso[2-9a-c]|mp4[12v]|avc1|M4[VPAB] |qt {2}|3g[pges2][0-9a-z]|3g2[a-c]|dash|msdh|msix|mmp4|MSNV|NDS[CHMPSX]|F4[VPAB] |f4v |ndsc|hvc1|dby1|XAVC|CAEP|crx |mj[ps]2|KDDI|M4V[HP]|cmf[cs2])$/;
 const MP4_BOXES = new Set(['moov', 'mdat', 'wide', 'pnot', 'moof', 'styp', 'sidx', 'skip', 'free', 'uuid']);
 
 /** What a file starts as, when it starts as time-based media. */
@@ -274,7 +274,7 @@ function inspectZip(b: Uint8Array): Inspection {
 function inspectText(b: Uint8Array): Inspection {
   let s: string;
   try { s = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { return no('unknown'); }
-  // eslint-disable-next-line no-control-regex
+   
   if (/[\x00-\x08\x0e-\x1f]/.test(s)) return no('unknown');
   if (/data:(?:video|audio)\//i.test(s) || /[A-Za-z0-9+/]{4000,}/.test(s)) return no('embeddedMedia');
   const h = s.slice(0, 4096).trimStart();

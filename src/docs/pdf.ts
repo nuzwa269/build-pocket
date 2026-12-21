@@ -8,6 +8,7 @@ interface KFont { unitsPerEm: number; hasGlyphForCodePoint(c: number): boolean; 
 interface Face { k: KFont; pdf: PDFFont | null; bytes: Uint8Array }
 type Style = 'n' | 'b';
 const ARABIC = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFE]/;
+// eslint-disable-next-line no-misleading-character-class -- single joiners are meant here
 const IGNORABLE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF\uFE0F\u00AD]/g;
 const parsed = new WeakMap<Uint8Array, KFont>();
 type AnchorFn = (mark: { markAnchor: unknown }, base: unknown, i: number) => void;

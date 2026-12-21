@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { PDFDocument } from 'pdf-lib';
-export const fx = (n: string) => new Uint8Array(readFileSync(new URL(`./fx/${n}`, import.meta.url)));
+export const fx = (n: string) => new Uint8Array(readFileSync(`tests/fx/${n}`));
 export const file = (bytes: Uint8Array, name: string, type = '') => new File([bytes as Uint8Array<ArrayBuffer>], name, { type });
 export const VIDEOS = ['mp4', 'mov', '3gp', 'webm', 'mkv', 'avi', 'm2ts', 'mpg', 'flv', 'ogv', 'wmv'].map((e) => `v.${e}`);
 export const cat = (...p: Uint8Array[]) => new Uint8Array(Buffer.concat(p));
