@@ -11,7 +11,7 @@ import { FlagBadge } from './clips';
 import { DocButton } from '../docs';
 import { measureDoc } from '../../docs/build';
 
-export const unitOptions = (dim: string) => [...(dim === 'length' ? [{ key: 'ftin', label: 'feet and inches' }] : []), ...UNITS.filter((u) => u.dim === dim).map((u) => ({ key: u.key, label: u.label, raw: true })), ...(dim === 'area' ? [{ key: 'marla', label: 'marla' }, { key: 'kanal', label: 'kanal' }] : [])];
+export const unitOptions = (dim: string) => [...(dim === 'length' ? [{ key: 'ftin', label: 'feet and inches' }] : []), ...UNITS.filter((u) => u.dim === dim).map((u) => ({ key: u.key, label: u.label, raw: u.key !== 'rft' })), ...(dim === 'area' ? [{ key: 'marla', label: 'marla' }, { key: 'kanal', label: 'kanal' }] : [])];
 /** "= 5 mm", or "≈ 5 mm" when the converted figure is rounded. */
 export const eq = (s: string) => (s.startsWith('≈') ? s : `= ${s}`);
 export const Qty = ({ e }: { e: { raw: string; value: string | null; unit: string } }) => { const { t, repo } = useApp(); const s = repo.settings; return e.value === null ? <Badge k="warn">{t('Missing')}</Badge> : <Ltr>{e.raw}{/[a-z'"²³′″]/i.test(e.raw) ? '' : ` ${e.unit}`}{(() => { const alt = e.unit === 'mm' || e.unit === 'cm' || e.unit === 'm' ? 'ftin' : 'mm'; const dim = UNITS.find((u) => u.key === e.unit)?.dim ?? (e.unit === 'ftin' ? 'length' : 'area'); return dim === 'length' ? <span className="muted small"> {eq(formatQuantity(e.value!, alt))}</span> : <span className="muted small"> {eq(formatQuantity(e.value!, dim === 'area' ? s.areaUnit : 'm3'))}</span>; })()}</Ltr>; };
