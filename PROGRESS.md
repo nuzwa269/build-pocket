@@ -18,7 +18,11 @@ Published the same day (be73d2a): room for tall Urdu letters in one-line fields,
 
 Then (e31f774): room at the side for a first kaf or gaf, the same height for text that mixes Latin and Urdu, room at the top of list rows. Seen whole on the live address in English and Urdu, wide and 500 px.
 
-Open, seen once on the live address: on the recovery page, when "Open the earlier copy" fails because that copy is gone too, a backup file chosen right after it also ends in StoreMissing. After a reload the same file opened. Not looked into yet.
+Ready, not published, two storage fixes:
+1. Recovery page: after a failed "Open the earlier copy" a backup file did not open either, until a reload. The failed attempt was kept as the start result and every later call repeated its error (`src/storage/host.ts`).
+2. Found on the way: by default the SQLite library deletes the whole database folder when one file cannot be opened at that moment, for example while a closing page still holds it. Shown with the real library on a stand-in for the browser's file storage; never seen happening live. Now switched off (`src/storage/sqliteDriver.ts`).
+
+Neither explains the missing database in the test browser: on the first load after a restart the detail is StoreMissing, so the file pool opened normally and was already empty. Fault 2 would have shown a file access error there. The test browser not keeping these files stays the likely cause, not proven.
 
 ## Next runnable action
 
