@@ -1,17 +1,17 @@
 # Progress
 
-Last updated 2026-12-21. Version 1.0.0. **R1, R2 and R3 are built. 178 automated tests pass. Nothing is deployed. No real browser or phone has run it yet.**
+Last updated 2026-12-22. Version 1.0.0. **R1, R2 and R3 are built. 180 automated tests pass. Live at https://build-pocket-sand.vercel.app/ from commit a09e618 of the owner's GitHub repository (Vercel builds every push to `main`). Checked in a desktop browser; no phone has run it yet.**
 
 ## Next runnable action
 
-1. Get the owner's yes to publish on Vercel (host chosen by the owner; the choice was not a go-ahead). Never deploy to a second host.
-2. `npm ci && npm run check && npm run pack`, then `docs/SETUP.md`, Host.
-3. On the https address run: T01, two tabs (T13), page layout in both languages and widths, camera and gallery, PDF, print, storage type in Backup and storage (SQLite (OPFS) expected), backup and restore, developer tools check for T17. Write results into `docs/TEST-RESULTS.md`.
-4. On a phone: T34 and the device table. Only then consider switching on share reception.
+1. On the owner's phone: install, camera and gallery, share, close and reopen with the internet off (T01), then T34 and the device table. Write results into `docs/TEST-RESULTS.md`.
+2. Not checked live yet: two tabs at once (T13), print, developer tools check for T17, restoring the very file a browser exported.
+3. Every push to `main` changes the live app, so it needs the owner's yes. Never deploy to a second host.
+4. Only after the phone check consider switching on share reception.
 
 ## Files
 
-`release/BuildPocket-site.zip` is the finished site for upload. `release/BuildPocket-source.zip` is the exact source. The shared folder that holds this project adds data to loose pictures and videos, so the icons and test pictures lying in it differ from the originals: build and test from the source package.
+`release/BuildPocket-site.zip` is the finished site of commit a09e618. `release/BuildPocket-source.zip` is the exact source of that commit. This page and the pages in `docs/` were updated after it and are not on GitHub yet. The shared folder that holds this project adds data to loose pictures and videos, so the icons and test pictures lying in it differ from the originals: build and test from the source package.
 
 ## Decisions
 

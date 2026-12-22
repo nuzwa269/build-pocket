@@ -6,13 +6,13 @@ Run on 2026-12-21, version 1.0.0. Synthetic data only.
 
 **What this environment is not.** It is not a browser and not a phone. This workspace's browser cannot open local addresses, and there is no https address yet. So nothing below proves OPFS, installation, offline relaunch, camera, share sheet, printing or layout in a real browser. Those are listed as untested or blocked. No simulated screen is called a phone.
 
-Totals: 178 automated tests, 178 passed, 0 failed. Two benchmark tests run on request. Lint and type check clean. `npm audit`: 0 known vulnerabilities.
+Totals: 180 automated tests, 180 passed, 0 failed. Two benchmark tests run on request. Lint and type check clean. `npm audit`: 0 known vulnerabilities.
 
 Repeat: `npm run check`. Benchmark: `BENCH=1 npx vitest run tests/bench.test.tsx`.
 
 | ID | Status | What was run and seen | Evidence | Still open |
 |---|---|---|---|---|
-| T01 | **blocked** | Worker caches exactly the listed files and answers app addresses with the network gone; saved data returns after a restart of the engine | `sw.test.ts`, `storage.test.ts` | Install, network off, close and reopen in a real browser needs an https address |
+| T01 | **blocked** (partly checked live, see below) | Worker caches exactly the listed files and answers app addresses with the network gone; saved data returns after a restart of the engine | `sw.test.ts`, `storage.test.ts` | Install, network off, close and reopen in a real browser needs an https address |
 | T02 | passed | Clipboard denied: message, typing and saving work; gallery file saved | `ui-basic.test.tsx` | Real permission prompts |
 | T03 | passed | Two rooms, then Home: targets Kitchen, Bedroom, Inbox | `ui-basic.test.tsx` | |
 | T04 | passed | Same id after assigning; one link; no copy | `ui-basic.test.tsx`, `domain.test.ts` | |
@@ -60,6 +60,32 @@ Repeat: `npm run check`. Benchmark: `BENCH=1 npx vitest run tests/bench.test.tsx
 ## Speed
 
 On the container above, no browser, no phone (`docs/benchmark.json`): search in 10,000 text clips 3 ms, typing a search and drawing the page 68 ms, saving a note 6 ms (all p95). With 100,000 records: opening 0.8 s, search 148 ms, saving 21 ms, export 1.4 s. The targets of the requirements are for a real phone and a laptop browser and are **not measured** yet.
+
+## Live check in a real browser, 2026-12-22
+
+Address: https://build-pocket-sand.vercel.app/ (commit 1e78409). A desktop browser in the cloud, at 500 x 900 and 1280 x 800. This is not a phone. Made-up data only.
+
+| Checked | Result |
+|---|---|
+| Opens at `/` and at direct `/app/...` addresses; a missing asset gives the "Not found" page | passed |
+| Starts empty and in English; storage is SQLite on OPFS; the browser agreed to keep the data | passed |
+| Project, note, photo and measurement are saved and still there after a full page load | passed |
+| A video renamed to .jpg is refused | passed |
+| Settings says "Offline ready" | passed |
+| Switch to Urdu, narrow and wide layout | passed, with the faults below |
+| Full backup is made and downloaded | passed |
+| A damaged backup is refused; a good one from another data set is previewed, merged (59 records) and present after a page load | passed |
+| Quotation in English and Urdu; its PDF downloads | passed (the downloaded PDF itself could not be opened there) |
+| A PDF drawing opens inside the app | passed |
+| Close and reopen with the network off (T01) | untested: this browser has no network switch |
+| Restoring the very file that browser exported | untested: the file could not be taken out of that browser |
+| Install, camera, sharing, physical phone (T34) | untested |
+
+Faults found, all in how the page looks. Corrected in db2f66a and seen correct on the live address the same day, after the app itself offered the new version and kept its data: the Urdu page title was cut at the top; the back arrow and the arrow between two dates pointed the wrong way in Urdu; the date field ran past the edge of the measurement form.
+
+Corrected in a09e618 and seen correct on the live address the same day, again after the app's own update notice with its data kept: in Urdu the sample reading under the measurement box was shown as "ft 7 1/2 in 5"; the selected project section could be out of view; the tick box covered the start of a text clip; for a moment Urdu pages opened left to right.
+
+The app's update notice, seen twice on the live address: the new version waited until "Update now" was pressed, and the test records were still there afterwards (T23, live).
 
 ## Devices
 

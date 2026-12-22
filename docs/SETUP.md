@@ -8,7 +8,7 @@ Node 20.19 or newer. `npm ci`, then `npm run check`. The static site is in `dist
 
 ## Host: Vercel (chosen)
 
-`vercel.json` holds the build command, output folder, routes, security headers, caching and the WASM type. Nothing has been deployed yet.
+`vercel.json` holds the build command, output folder, routes, security headers, caching and the WASM type. Live since 2026-12-22 on the owner's Vercel account, built from the `main` branch on GitHub.
 
 What a deployment needs from the owner: their go-ahead, and a Vercel account of their own to keep the site. Three ways:
 
