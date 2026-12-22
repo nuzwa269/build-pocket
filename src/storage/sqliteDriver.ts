@@ -13,7 +13,8 @@ export function opfsFiles(pool: SAHPoolUtil): SqliteFiles {
 }
 export async function openOpfsPool(sqlite3: Sqlite3Static): Promise<SqliteFiles> {
   if (!('storage' in navigator) || !navigator.storage.getDirectory) throw new Error('OPFS unavailable');
-  const pool = await sqlite3.installOpfsSAHPoolVfs({ name: 'buildpocket', directory: '.buildpocket', initialCapacity: 8 });
+  // preserveOnInitFailure: without it the library deletes the whole folder, every record with it, when one file cannot be opened at that moment.
+  const pool = await sqlite3.installOpfsSAHPoolVfs({ name: 'buildpocket', directory: '.buildpocket', initialCapacity: 8, preserveOnInitFailure: true });
   return opfsFiles(pool);
 }
 export class SqliteDriver implements Driver {
