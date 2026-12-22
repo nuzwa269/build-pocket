@@ -16,6 +16,12 @@
 
 **Calculations** use only what you enter. There is no structural or safety advice.
 
+## Trial and key
+
+Only in versions that ask for a key. Home shows the days left. More, **Licence** shows the device code: send it to your seller, paste the key you get back, **Use this key**. It works without internet.
+
+When the trial or a key ends, the licence screen opens instead of the app. Nothing is deleted, and **Save backup file** is on that screen too. On iPhone enter the key in the installed app, not in Safari. A new phone, another browser or cleared site data needs a new key; the records come back from your backup file.
+
 ## Backup
 
 1. Backup and storage, **Save backup file**. You get `BuildPocket-YYYY-MM-DD.bpdb`.

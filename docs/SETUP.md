@@ -20,6 +20,24 @@ What a deployment needs from the owner: their go-ahead, and a Vercel account of 
 
 After the first deployment, check: `/app/projects` opens the app; `/assets/none.js` is a 404; the response has the `Content-Security-Policy` header; Settings shows Offline ready; then the device list in `docs/TEST-RESULTS.md`.
 
+## Trial and licence key
+
+All settings are in `src/licence/config.ts`. While `prefix` or `publicKey` is empty the app has no trial, no key and no lock.
+
+The values are those of BuildPocket's licence kit from Coachpro Key Studio (prefix `BPK`, fingerprint F3E1-4E10-1B13). The public key can only check keys. Never put a private key into this repository.
+
+Before a release that starts the trial: set `since` to the day of release, run `npm run check`, and afterwards enter one real key on the live address.
+
+| Setting | Meaning |
+|---|---|
+| `trialDays: 14` | Free days, counted from the first opening of a version that has the two values. `0` asks for a key at once |
+| `afterTrial: 'lock'` | The licence screen stands in for the app. `'remind'` leaves the app open with a reminder |
+| `contact` | Name or number shown beside the device code. Public |
+
+Make keys of the kind **device** in Key Studio, with the code the customer sends. A key without a device works for everyone who gets hold of it.
+
+The check runs on the device, without internet. On browsers without Ed25519 it uses the file `noble-ed25519` (MIT), which is part of the offline files. The files in `src/licence/vendor/` come from Key Studio unchanged.
+
 ## Install
 
 - Android Chrome: open the address, menu, Install app or Add to Home screen.

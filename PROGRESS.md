@@ -2,6 +2,10 @@
 
 Last updated 2026-12-22. Version 1.0.0. **R1, R2 and R3 are built. 180 automated tests pass. Live at https://build-pocket-sand.vercel.app/ from commit a09e618 of the owner's GitHub repository (Vercel builds every push to `main`). Checked in a desktop browser; no phone has run it yet.**
 
+## Trial and licence key, ready, not published
+
+14 days free, then a key from Coachpro Key Studio. The product values are in `src/licence/config.ts`. Left: check one real key before release, get the owner's yes, set `since` to the release day, push, then check it on the live address and on a phone.
+
 ## Next runnable action
 
 1. On the owner's phone: install, camera and gallery, share, close and reopen with the internet off (T01), then T34 and the device table. Write results into `docs/TEST-RESULTS.md`.

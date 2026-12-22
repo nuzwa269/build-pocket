@@ -8,6 +8,7 @@ import { Shell } from './ui/shell';
 import type { Fonts } from './docs/pdf';
 import { Recovery, StuckNote } from './ui/recovery';
 import { offline } from './ui/offline';
+import { licence } from './licence/licence';
 import type { BootStatus } from './storage/engine';
 
 let fontP: Promise<Fonts> | null = null;
@@ -16,7 +17,7 @@ let fatal: (m: string) => void = () => {};
 const client = workerClient(new Worker(new URL('./storage/worker.ts', import.meta.url), { type: 'module' }), (m) => fatal(m)); const repo = new Repo(client);
 function Root() {
   const [s, set] = useState<BootStatus | null>(null), [err, setErr] = useState(''), [slow, setSlow] = useState(false);
-  useEffect(() => { fatal = setErr; const timer = setTimeout(() => setSlow(true), 8000); client.start().then(async (x) => { if (x.state === 'ready') { await repo.load(); void offline.start(() => repo.status?.state === 'ready'); } repo.status = x; set(x); }).catch((e) => setErr(e instanceof Error ? e.message : String(e))).finally(() => { clearTimeout(timer); setSlow(false); }); return () => clearTimeout(timer); }, []);
+  useEffect(() => { fatal = setErr; const timer = setTimeout(() => setSlow(true), 8000); client.start().then(async (x) => { if (x.state === 'ready') { await Promise.all([repo.load(), licence.refresh()]); void offline.start(() => repo.status?.state === 'ready'); } repo.status = x; set(x); }).catch((e) => setErr(e instanceof Error ? e.message : String(e))).finally(() => { clearTimeout(timer); setSlow(false); }); return () => clearTimeout(timer); }, []);
   if (err) return <Recovery client={client} status={{ state: 'recover', reason: 'openFailed', detail: err, orphans: [], previous: null }} />;
   if (!s) return <main><p role="status">Opening BuildPocket…</p>{slow && <StuckNote client={client} />}</main>;
   if (s.state === 'recover') return <Recovery client={client} status={s} />;

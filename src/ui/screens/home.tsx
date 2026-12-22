@@ -8,6 +8,7 @@ import { TRADES } from '../../domain/presets';
 import { options, PSTATUS, STAGE } from '../labels';
 import { CURRENCIES } from '../../core/money';
 import type { Project } from '../../core/schema';
+import { LicenceNote } from './licence';
 
 export function pendingMeasures(app: ReturnType<typeof useApp>) { const { repo } = app; return repo.list('measurement').filter((m) => repo.live('project', m.d.projectId) && repo.get('measurementRev', m.d.currentRevId)?.d.status !== 'final'); }
 export function dueDeliveries(app: ReturnType<typeof useApp>) { const { repo } = app; return repo.list('order').filter((o) => ['ready', 'partiallyDelivered'].includes(o.d.stage) && fulfilment(repo, o).some((f) => f.outstanding > 0)); }
@@ -21,7 +22,7 @@ export function openWork(app: ReturnType<typeof useApp>, pid?: string) {
 export function backupAge(app: ReturnType<typeof useApp>) { const { repo, t } = app, m = repo.marks, s = repo.settings; const has = repo.rows.size > 2 && m.changes > 1; const since = m.lastExport ? m.changes - m.lastExport.changes : m.changes; const days = m.lastExport ? daysBetween(m.lastExport.at.slice(0, 10), localDate()) : null; const due = has && (m.lastExport ? days! >= s.remindDays || since >= s.remindChanges : since >= 5); return { due, text: m.lastExport ? (days === 0 ? t('Exported today') : t('Exported {n} days ago', { n: days! })) : t('No backup yet'), since }; }
 export function Home() {
   const app = useApp(), { repo, t, add } = app; const links = linkMap(repo); const inbox = repo.list('clip').filter((c) => !links.has(c.id) && !c.d.archived); const ps = repo.list('project').filter((p) => !p.d.archived).sort((a, b) => lastTouch(app, b) - lastTouch(app, a)); const last = ps[0]; const pm = pendingMeasures(app), dd = dueDeliveries(app), b = backupAge(app), work = openWork(app).filter((w) => w.due && w.due <= addDays(localDate(), 7)); const flags = repo.list('flag').filter((f) => !f.d.resolved);
-  return <div className="stack">
+  return <div className="stack"><LicenceNote />
     {b.due && <div className="note warn row between"><span>{t('Your records are only on this device. Save a backup file.')} {b.text}.</span><Btn onClick={() => go('data')}>{t('Back up now')}</Btn></div>}
     <div className="grid3">
       <Stat n={inbox.length} label={t('In the Inbox')} to="inbox" /><Stat n={pm.length} label={t('Pending measurements')} to="pending/measurements" /><Stat n={dd.length} label={t('Deliveries due')} to="pending/deliveries" />{flags.length > 0 && <Stat n={flags.length} label={t('To review')} to="pending/review" warn />}

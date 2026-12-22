@@ -6,7 +6,7 @@ Run on 2026-12-21, version 1.0.0. Synthetic data only.
 
 **What this environment is not.** It is not a browser and not a phone. This workspace's browser cannot open local addresses, and there is no https address yet. So nothing below proves OPFS, installation, offline relaunch, camera, share sheet, printing or layout in a real browser. Those are listed as untested or blocked. No simulated screen is called a phone.
 
-Totals: 180 automated tests, 180 passed, 0 failed. Two benchmark tests run on request. Lint and type check clean. `npm audit`: 0 known vulnerabilities.
+Totals: 208 automated tests, 208 passed, 0 failed. Two benchmark tests run on request. Lint and type check clean. `npm audit`: 0 known vulnerabilities.
 
 Repeat: `npm run check`. Benchmark: `BENCH=1 npx vitest run tests/bench.test.tsx`.
 
@@ -56,6 +56,24 @@ Repeat: `npm run check`. Benchmark: `BENCH=1 npx vitest run tests/bench.test.tsx
 - Every enabled control in the page area of the narrow layout, and every entry of the wide menus, pressed once: each one does something.
 - Theme colors: at least 4.5:1 in light and dark, 7:1 in high contrast.
 - Addresses, headers and missing files over HTTP with the rules of `vercel.json` on a local server. Vercel itself: not run.
+
+## Trial and licence key (not published)
+
+Automated only, with a throwaway key pair made in each run, and with BuildPocket's real public key. Files: `licence.test.ts`, `ui-licence.test.tsx`. Not yet seen in a browser or on a phone, and not yet tried with a key made by Key Studio itself.
+
+| Checked | Result |
+|---|---|
+| Nothing counted, shown or locked when the product values are empty | passed |
+| With the real public key: 14 days, then locked; keys signed by any other pair are refused | passed |
+| 14 days from the first opening after the update, last day still open, then the licence screen | passed |
+| Records of an app already in use are untouched; backup from the licence screen; everything opens again with a key | passed |
+| Every reason for a refused key, in English and Urdu; a refused key changes nothing | passed |
+| Check without internet and without the browser's own Ed25519 | passed |
+| Restoring a backup or going back to the earlier copy changes neither trial nor key; the key is not in the backup file | passed |
+| Clock turned back, clock wrong for a while, clock on an old date | passed |
+| Site data cleared: new trial, new device code, old key refused | passed |
+| Losing one of the two stored copies keeps the device code and key | passed |
+| Unsaved work is never shut away | passed |
 
 ## Speed
 
