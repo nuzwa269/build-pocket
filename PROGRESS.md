@@ -14,9 +14,11 @@ Open: when the test browser was fully restarted its database file was gone while
 
 New client beside every client field, in Add, in the File menu and on the page Clients and contacts. Seen on the live address.
 
-Published the same day (be73d2a): room for tall Urdu letters in one-line fields, room rows on a narrow screen, even heights for Phone and Email. Seen on the live address: words in the middle of a line are whole, the row and the heights are right, records and licence kept. Not right yet: a kaf or gaf that opens the line still lost its bar at the side of the field.
+Published the same day (be73d2a): room for tall Urdu letters in one-line fields, room rows on a narrow screen, even heights for Phone and Email. Seen on the live address: words in the middle of a line are whole, the row and the heights are right, records and licence kept.
 
-Ready, not published: room at the side for that first letter, the same height for text that mixes Latin and Urdu ("P-002 گھر"), and room at the top of list rows, where a bold Urdu title was cut. To be confirmed on the live address.
+Then (e31f774): room at the side for a first kaf or gaf, the same height for text that mixes Latin and Urdu, room at the top of list rows. Seen whole on the live address in English and Urdu, wide and 500 px.
+
+Open, seen once on the live address: on the recovery page, when "Open the earlier copy" fails because that copy is gone too, a backup file chosen right after it also ends in StoreMissing. After a reload the same file opened. Not looked into yet.
 
 ## Next runnable action
 
