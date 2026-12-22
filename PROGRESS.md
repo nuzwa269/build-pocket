@@ -4,7 +4,9 @@ Last updated 2026-12-22. Version 1.0.0. **R1, R2 and R3 are built. 180 automated
 
 ## Trial and licence key, published 2026-12-22
 
-14 days free, then a key from Coachpro Key Studio. Commit 17a4acf is live. Seen on the live address: update notice, records kept, 14 days left, a key for another device and a changed key refused, English and Urdu. Untested: a key for the live device's own code, and everything on a phone.
+14 days free, then a key from Coachpro Key Studio. Commit 17a4acf is live. Seen on the live address: update notice, records kept, 14 days left, a key for another device and a changed key refused, English and Urdu. A real Key Studio key for that browser's own device code was accepted and stayed accepted after a reload. Untested: everything on a phone.
+
+Looks only, not started: in Urdu the customer name on the licence page stands at the left edge.
 
 Open: when the test browser was fully restarted its database file was gone while the small pointer to it remained, and the app showed the recovery page. Closing and reopening the window kept everything. Probably the test browser's own storage, not proven. To be checked on a real phone before real records. The recovery page then has no way to start empty when there is no backup.
 
