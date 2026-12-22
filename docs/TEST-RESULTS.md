@@ -57,7 +57,7 @@ Repeat: `npm run check`. Benchmark: `BENCH=1 npx vitest run tests/bench.test.tsx
 - Theme colors: at least 4.5:1 in light and dark, 7:1 in high contrast.
 - Addresses, headers and missing files over HTTP with the rules of `vercel.json` on a local server. Vercel itself: not run.
 
-## Trial and licence key (not published)
+## Trial and licence key (published 2026-12-22)
 
 Automated only, with a throwaway key pair made in each run, and with BuildPocket's real public key. Files: `licence.test.ts`, `ui-licence.test.tsx`. Not yet seen in a browser or on a phone, and not yet tried with a key made by Key Studio itself.
 

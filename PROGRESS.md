@@ -2,9 +2,11 @@
 
 Last updated 2026-12-22. Version 1.0.0. **R1, R2 and R3 are built. 180 automated tests pass. Live at https://build-pocket-sand.vercel.app/ from commit a09e618 of the owner's GitHub repository (Vercel builds every push to `main`). Checked in a desktop browser; no phone has run it yet.**
 
-## Trial and licence key, ready, not published
+## Trial and licence key, published 2026-12-22
 
-14 days free, then a key from Coachpro Key Studio. The product values are in `src/licence/config.ts`. Left: check one real key before release, get the owner's yes, set `since` to the release day, push, then check it on the live address and on a phone.
+14 days free, then a key from Coachpro Key Studio. Commit 17a4acf is live. Seen on the live address: update notice, records kept, 14 days left, a key for another device and a changed key refused, English and Urdu. Untested: a key for the live device's own code, and everything on a phone.
+
+Open: when the test browser was fully restarted its database file was gone while the small pointer to it remained, and the app showed the recovery page. Closing and reopening the window kept everything. Probably the test browser's own storage, not proven. To be checked on a real phone before real records. The recovery page then has no way to start empty when there is no backup.
 
 ## Next runnable action
 
