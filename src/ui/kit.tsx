@@ -6,7 +6,7 @@ import { canonical } from '../core/hash';
 import type { RecType } from '../core/id';
 
 /** User content: original characters, own direction, isolated from the sentence around it. */
-export const U = ({ children, className = '' }: { children: string | undefined | null; className?: string }) => (children ? <bdi className={`u ${className}`} dir={textDir(children)}>{children}</bdi> : null);
+export const U = ({ children, className = '' }: { children: string | undefined | null; className?: string }) => (children ? <bdi className={`u ${className}`} {...tall(children)} dir={textDir(children)}>{children}</bdi> : null);
 /** "leads to", pointing the way the line is read. */
 export const To = () => { const { lang } = useApp(); return <>{lang === 'ur' ? ' ← ' : ' → '}</>; };
 export const Ltr = ({ children }: { children: ReactNode }) => <span className="ltr" dir="ltr">{children}</span>;
@@ -45,8 +45,8 @@ export type FF = { k: string; label: string; type?: 'text' | 'area' | 'date' | '
   /** Makes a new record for a list on the spot and chooses it. The form behind keeps what was typed. */
   add?: { label: string; el: (onClose: () => void, onDone: (id: string) => void) => ReactNode } };
 export type Vals = Record<string, string | number | boolean | string[] | undefined | null>;
-/** Marks a field that holds Urdu, so that the tall letters get the room they need. Without it the browser cuts their tops off and a kaf reads as a lam. */
-const tall = (s: string) => (textDir(s) === 'rtl' ? { lang: 'ur' } : {});
+/** Marks text with any Urdu in it, "P-002 گھر" too, so that the tall letters get the room they need. Without it a field cuts their tops off and a kaf reads as a lam. */
+const tall = (s: string) => (/[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufefc]/.test(s) ? { lang: 'ur' } : {});
 export function Input({ f, v, on, auto, err }: { f: FF; v: Vals[string]; on: (v: Vals[string]) => void; auto?: boolean; err?: string }) {
   const { t } = useApp(); const id = useId(); const [raw, setRaw] = useState<string | null>(null); const af = auto ? { 'data-autofocus': true } : {};
   const base = { id, 'aria-invalid': !!err, 'aria-describedby': f.hint || err ? `${id}h` : undefined, required: f.req, ...af };

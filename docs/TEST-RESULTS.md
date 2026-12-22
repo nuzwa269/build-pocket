@@ -70,7 +70,10 @@ Automated, and looked at on the live address in a real browser: project and orde
 | From Add and from Clients and contacts | passed |
 | Urdu, phone and wide screen: no English left, every control named | passed |
 | A room inside a room: all characters are in the PDF fonts | passed |
-| Live: the tops of tall Urdu letters in one-line fields | failed: cut off, a kaf reads as a lam. What is saved is right. Corrected in the code, not published, not yet seen in a browser |
+| Live: the tops of tall Urdu letters in one-line fields | failed in 48a667d: cut off, a kaf reads as a lam. Passed in be73d2a for every word but the first |
+| Live, be73d2a: a kaf or gaf that opens a one-line field or list | failed: its bar is cut at the side, English and Urdu, wide and 500 px. What is saved is right. Corrected in the code, not published, not yet seen in a browser |
+| Live, be73d2a: bold Urdu title in the first row of a list | failed: the very top is cut. Corrected in the code, not published, not yet seen in a browser |
+| Live, be73d2a: update notice, test records, licence, room row at 500 px, Phone and Email heights, larger text box | passed |
 
 ## Trial and licence key (published 2026-12-22)
 
