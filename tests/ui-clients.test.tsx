@@ -41,6 +41,11 @@ describe('adding a client', () => {
     env.wide = wide; const ui = await open(); await urdu(ui); if (wide) { await ui.click('کلائنٹ اور رابطے'); await ui.see('نیا رابطہ'); } else { await ui.go('more'); await ui.see('کلائنٹ اور رابطے'); } await ui.go('projects'); await ui.click('نیا پروجیکٹ'); await ui.click('نیا کلائنٹ'); expect(leftovers(document.body)).toEqual([]); expect(problems(document.body)).toEqual([]); await ui.fill('نام', 'احمد'); await ui.click('محفوظ کریں'); expect(ui.field('کلائنٹ').value).toBe(client(ui, 'احمد').id); ui.close();
   });
 });
+describe('Urdu in a field', () => {
+  it('is marked, so that the style gives the tall letters room; Latin text and numbers are not', async () => {
+    const ui = await open(); await ui.go('projects'); await ui.click('New project'); const f = (l: string) => ui.field(l).getAttribute('lang'); await ui.fill('Project title', 'TEST'); expect(f('Project title')).toBeNull(); await ui.fill('Project title', 'گھر'); expect(f('Project title')).toBe('ur'); expect(f('Client')).toBeNull(); await ui.click('New client'); await ui.fill('Name', 'گلشن'); await ui.click('Save'); expect(f('Client')).toBe('ur'); await ui.click('Save'); await urdu(ui); await ui.go('projects'); await ui.click('نیا پروجیکٹ'); expect(f('کلائنٹ')).toBe('ur'); expect(f('پروجیکٹ کا عنوان')).toBeNull(); ui.close();
+  });
+});
 describe('a room inside a room', () => {
   it('is written with a mark that turns with the text and that the PDF fonts have', async () => {
     const ui = await open(); const p = await newProject(ui, 'TEST R'); await addRoom(ui, p.id, 'گراؤنڈ'); const k = await addRoom(ui, p.id, 'کچن', 'گراؤنڈ'); expect(zonePath(ui.repo, k.id)).toBe('گراؤنڈ › کچن'); let r!: Awaited<ReturnType<typeof rich>>; await act(async () => { r = await rich(ui.repo); }); const o = ui.repo.list('order', r.p.id).find((x) => x.d.zoneId)!; const d = await orderDoc(ui.repo, o.id, 'en'); expect(JSON.stringify(d)).toContain('QX-GROUND › QX-KITCHEN'); expect(unsupported(d, await fonts())).toEqual([]); ui.close();

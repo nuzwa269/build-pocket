@@ -10,9 +10,11 @@ Last updated 2026-12-22. Version 1.0.0. **R1, R2 and R3 are built. 180 automated
 
 Open: when the test browser was fully restarted its database file was gone while the small pointer to it remained, and the app showed the recovery page. Closing and reopening the window kept everything. Probably the test browser's own storage, not proven. To be checked on a real phone before real records. The recovery page then has no way to start empty when there is no backup.
 
-## Adding a client, ready, not published
+## Adding a client, published 2026-12-22 (48a667d)
 
-New client beside every client field, in Add, in the File menu and on the page Clients and contacts (before: Contacts). New supplier beside every supplier field. An order has its own Client field. Looks in Urdu: more room beside button text, the customer name on the licence page, the mark between a room and the room it is in. That mark was an arrow that the PDF fonts do not have, so a PDF of a room inside a room showed a warning; it is now drawn. Not yet seen in a real browser.
+New client beside every client field, in Add, in the File menu and on the page Clients and contacts. Seen on the live address.
+
+Ready, not published: one-line fields cut the tops of tall Urdu letters (the saved text was always right), the row of a room was cramped on a phone, and the Email field stood taller than its neighbour. The looks can only be confirmed on the live address.
 
 ## Next runnable action
 

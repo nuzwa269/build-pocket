@@ -6,7 +6,7 @@ Run on 2026-12-21, version 1.0.0. Synthetic data only.
 
 **What this environment is not.** It is not a browser and not a phone. This workspace's browser cannot open local addresses, and there is no https address yet. So nothing below proves OPFS, installation, offline relaunch, camera, share sheet, printing or layout in a real browser. Those are listed as untested or blocked. No simulated screen is called a phone.
 
-Totals: 217 automated tests, 217 passed, 0 failed. Two benchmark tests run on request. Lint and type check clean. `npm audit`: 0 known vulnerabilities.
+Totals: 218 automated tests, 218 passed, 0 failed. Two benchmark tests run on request. Lint and type check clean. `npm audit`: 0 known vulnerabilities.
 
 Repeat: `npm run check`. Benchmark: `BENCH=1 npx vitest run tests/bench.test.tsx`.
 
@@ -57,9 +57,9 @@ Repeat: `npm run check`. Benchmark: `BENCH=1 npx vitest run tests/bench.test.tsx
 - Theme colors: at least 4.5:1 in light and dark, 7:1 in high contrast.
 - Addresses, headers and missing files over HTTP with the rules of `vercel.json` on a local server. Vercel itself: not run.
 
-## Adding a client (not published)
+## Adding a client (published 2026-12-22, commit 48a667d)
 
-Automated only, in the simulated page. Not seen in a real browser yet.
+Automated, and looked at on the live address in a real browser: project and order form, Add, Clients and contacts, English and Urdu, a 500 px wide window. Client payment, New supplier and the PDF were not tried there. Not tried on a phone.
 
 | Check | Result |
 |---|---|
@@ -70,6 +70,7 @@ Automated only, in the simulated page. Not seen in a real browser yet.
 | From Add and from Clients and contacts | passed |
 | Urdu, phone and wide screen: no English left, every control named | passed |
 | A room inside a room: all characters are in the PDF fonts | passed |
+| Live: the tops of tall Urdu letters in one-line fields | failed: cut off, a kaf reads as a lam. What is saved is right. Corrected in the code, not published, not yet seen in a browser |
 
 ## Trial and licence key (published 2026-12-22)
 
