@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { go, type Row, useApp, useRoute } from '../ctx';
-import { Badge, Btn, DateText, Empty, type FF, Form, Input, Item, opt, Section, U, type Vals } from '../kit';
+import { Badge, Btn, DateText, Empty, type FF, Form, Input, Item, Section, U, type Vals } from '../kit';
 import { projectName, isOverdue, type Repo } from '../../domain/repo';
 import { addDays, daysBetween, localDate, normalize } from '../../core/text';
 import { duplicateStructure, fulfilment, linkMap } from '../../domain/ops';
@@ -9,6 +9,7 @@ import { options, PSTATUS, STAGE } from '../labels';
 import { CURRENCIES } from '../../core/money';
 import type { Project } from '../../core/schema';
 import { LicenceNote } from './licence';
+import { partyPick } from './people';
 
 export function pendingMeasures(app: ReturnType<typeof useApp>) { const { repo } = app; return repo.list('measurement').filter((m) => repo.live('project', m.d.projectId) && repo.get('measurementRev', m.d.currentRevId)?.d.status !== 'final'); }
 export function dueDeliveries(app: ReturnType<typeof useApp>) { const { repo } = app; return repo.list('order').filter((o) => ['ready', 'partiallyDelivered'].includes(o.d.stage) && fulfilment(repo, o).some((f) => f.outstanding > 0)); }
@@ -47,7 +48,7 @@ export function titleOf(r: Row, t: (k: string) => string, repo?: Repo): string {
 export function routeFor(r: Row): string { const p = (r.d as { projectId?: string }).projectId; switch (r.type) { case 'clip': case 'order': case 'design': case 'material': case 'party': case 'drawing': case 'measurement': case 'estimate': case 'boq': case 'quote': case 'cutlist': return `${r.type}/${r.id}`; case 'project': return `project/${r.id}`; case 'annotation': return `annotate/${(r.d as { clipId: string }).clipId}/${r.id}`; case 'measurementRev': return `measurement/${(r.d as { measurementId: string }).measurementId}`; case 'layout': return `cutlist/${(r.d as { cutlistId: string }).cutlistId}`; default: return p ? `project/${p}` : 'home'; } }
 
 export const projectFields = (app: ReturnType<typeof useApp>, isNew: boolean): FF[] => [
-  { k: 'title', label: 'Project title', req: true }, ...(isNew ? [] : [{ k: 'number', label: 'Project number', req: true } as FF]), { k: 'trade', label: 'Kind of work', type: 'select', options: TRADES, half: true }, { k: 'status', label: 'Status', type: 'select', options: options(PSTATUS), half: true }, { k: 'clientId', label: 'Client', type: 'select', none: 'No client yet', options: opt(app.repo.list('party').filter((p) => p.d.roles.includes('client')), (p) => p.d.name) },
+  { k: 'title', label: 'Project title', req: true }, ...(isNew ? [] : [{ k: 'number', label: 'Project number', req: true } as FF]), { k: 'trade', label: 'Kind of work', type: 'select', options: TRADES, half: true }, { k: 'status', label: 'Status', type: 'select', options: options(PSTATUS), half: true }, partyPick(app.repo, 'client', { k: 'clientId', none: 'No client yet' }),
   { k: 'site', label: 'Site address', hint: 'Plain text. Your location is never needed.' }, { k: 'startDate', label: 'Start date', type: 'date', half: true }, { k: 'dueDate', label: 'Due date', type: 'date', half: true }, ...(isNew || !app.repo.list('txn').length ? [{ k: 'currency', label: 'Currency', type: 'select', options: CURRENCIES.map((c) => ({ key: c, label: c, raw: true })) } as FF] : []),
 ];
 export function ProjectForm({ p, onClose }: { p?: Row<'project'>; onClose: () => void }) { const app = useApp(), { repo, t } = app; const s = repo.settings; return <Form title={p ? t('Edit project') : t('New project')} draft={`project${p?.id ?? 'new'}`} base={p} latest={() => (p ? repo.get('project', p.id) : undefined)} fields={projectFields(app, !p)} init={p ? (p.d as unknown as Vals) : { title: '', trade: s.trade, status: 'active', site: '', currency: s.currency }} onClose={onClose}

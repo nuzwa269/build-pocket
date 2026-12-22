@@ -187,7 +187,8 @@ export function duplicateStructure(repo: Repo, tx: Tx, id: string, title: string
   let left = zones.slice(); while (left.length) { const next = left.filter((z) => !z.d.parentId || map.has(z.d.parentId)); if (!next.length) break; for (const z of next) map.set(z.id, tx.create('zone', { projectId: n.id, name: z.d.name, kind: z.d.kind, ...(z.d.parentId ? { parentId: map.get(z.d.parentId)! } : {}) }).id); left = left.filter((z) => !map.has(z.id)); }
   return n;
 }
-export function zonePath(repo: Repo, id: string | undefined): string { const out: string[] = []; const seen = new Set<string>(); let z = repo.get('zone', id); while (z && !seen.has(z.id)) { seen.add(z.id); out.unshift(z.d.name); z = repo.get('zone', z.d.parentId); } return out.join(' → '); }
+/** Room inside room. This mark turns by itself in right-to-left text, and the PDF fonts have it. An arrow does neither. */
+export function zonePath(repo: Repo, id: string | undefined): string { const out: string[] = []; const seen = new Set<string>(); let z = repo.get('zone', id); while (z && !seen.has(z.id)) { seen.add(z.id); out.unshift(z.d.name); z = repo.get('zone', z.d.parentId); } return out.join(' › '); }
 export function subtree(repo: Repo, zoneId: string): Set<string> { const s = new Set([zoneId]); let n = 0; while (n !== s.size) { n = s.size; for (const z of repo.list('zone')) if (z.d.parentId && s.has(z.d.parentId)) s.add(z.id); } return s; }
 /* ---------- trash ---------- */
 export function restoreFromTrash(repo: Repo, tx: Tx, id: string): 'original' | 'inbox' {

@@ -6,6 +6,8 @@
 
 **Measurements.** Write what you read: `5 ft 7 1/2 in`, `1714.5 mm`. Leave a reading empty when it is not measured; empty is not zero. If readings differ, you choose the working dimension and give a reason. Marla and kanal need a named local size in Settings first.
 
+**Clients.** Press New client beside the Client field of a project, an order or a client payment. Add has it too, and so has More, Clients and contacts. A new order starts with the client of its project.
+
 **Client choice is not approval.** Liking a design selects it. Production needs a recorded approval and final measurements.
 
 **Money.** Client payment, paid expense, supplier bill and bill payment are separate entries. Paying a bill does not add a second cost. Mistakes are corrected with Reverse.

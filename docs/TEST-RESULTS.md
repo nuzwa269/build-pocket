@@ -6,7 +6,7 @@ Run on 2026-12-21, version 1.0.0. Synthetic data only.
 
 **What this environment is not.** It is not a browser and not a phone. This workspace's browser cannot open local addresses, and there is no https address yet. So nothing below proves OPFS, installation, offline relaunch, camera, share sheet, printing or layout in a real browser. Those are listed as untested or blocked. No simulated screen is called a phone.
 
-Totals: 208 automated tests, 208 passed, 0 failed. Two benchmark tests run on request. Lint and type check clean. `npm audit`: 0 known vulnerabilities.
+Totals: 217 automated tests, 217 passed, 0 failed. Two benchmark tests run on request. Lint and type check clean. `npm audit`: 0 known vulnerabilities.
 
 Repeat: `npm run check`. Benchmark: `BENCH=1 npx vitest run tests/bench.test.tsx`.
 
@@ -56,6 +56,20 @@ Repeat: `npm run check`. Benchmark: `BENCH=1 npx vitest run tests/bench.test.tsx
 - Every enabled control in the page area of the narrow layout, and every entry of the wide menus, pressed once: each one does something.
 - Theme colors: at least 4.5:1 in light and dark, 7:1 in high contrast.
 - Addresses, headers and missing files over HTTP with the rules of `vercel.json` on a local server. Vercel itself: not run.
+
+## Adding a client (not published)
+
+Automated only, in the simulated page. Not seen in a real browser yet.
+
+| Check | Result |
+|---|---|
+| New client from a new and an existing project: chosen at once, typed text kept, saved after a reload | passed |
+| Cancel, Escape, a missing name, discard: the project form stays as it was | passed |
+| From an order (starts with the client of the project, printed on the order) and from a client payment | passed |
+| New supplier from a material | passed |
+| From Add and from Clients and contacts | passed |
+| Urdu, phone and wide screen: no English left, every control named | passed |
+| A room inside a room: all characters are in the PDF fonts | passed |
 
 ## Trial and licence key (published 2026-12-22)
 

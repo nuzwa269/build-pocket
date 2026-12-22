@@ -6,9 +6,13 @@ Last updated 2026-12-22. Version 1.0.0. **R1, R2 and R3 are built. 180 automated
 
 14 days free, then a key from Coachpro Key Studio. Commit 17a4acf is live. Seen on the live address: update notice, records kept, 14 days left, a key for another device and a changed key refused, English and Urdu. A real Key Studio key for that browser's own device code was accepted and stayed accepted after a reload. Untested: everything on a phone.
 
-Looks only, not started: in Urdu the customer name on the licence page stands at the left edge.
+
 
 Open: when the test browser was fully restarted its database file was gone while the small pointer to it remained, and the app showed the recovery page. Closing and reopening the window kept everything. Probably the test browser's own storage, not proven. To be checked on a real phone before real records. The recovery page then has no way to start empty when there is no backup.
+
+## Adding a client, ready, not published
+
+New client beside every client field, in Add, in the File menu and on the page Clients and contacts (before: Contacts). New supplier beside every supplier field. An order has its own Client field. Looks in Urdu: more room beside button text, the customer name on the licence page, the mark between a room and the room it is in. That mark was an arrow that the PDF fonts do not have, so a PDF of a room inside a room showed a warning; it is now drawn. Not yet seen in a real browser.
 
 ## Next runnable action
 
