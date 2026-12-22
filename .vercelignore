@@ -1,8 +1,9 @@
+# A leading / means the top folder only. Without it, src/docs would be left out too and the build fails.
+/docs
+/tests
+/release
+/dist
 node_modules
-dist
 .git
-docs
-tests
 *.bpdb
 *.bpp
-release
