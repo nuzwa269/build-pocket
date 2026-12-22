@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AppProvider, type AppProps, type Ask, drafts, getRoute, go, type Row, type Toast, useApp, useRoute } from './ctx';
 import { Btn, Icon, Sheet, U } from './kit';
 import { CaptureSheet } from './capture';
@@ -40,7 +40,7 @@ export function Shell(p: Omit<AppProps, 'children'>) {
 function ToastView({ x, close }: { x: Toast; close: () => void }) { const { t, fail } = useApp(); return <div className="toast"><span className="grow">{x.text}</span>{x.undo && <button type="button" onClick={() => { close(); x.undo!().catch(fail); }}>{t('Undo')}</button>}<button type="button" aria-label={t('Dismiss')} onClick={close}>×</button></div>; }
 function AskSheet({ a }: { a: Ask & { done: (v: boolean) => void } }) { const { t } = useApp(); return <Sheet title={a.title} onClose={() => a.done(false)} footer={<><Btn kind={a.bad ? 'bad' : 'pri'} onClick={() => a.done(true)}>{a.yes}</Btn><Btn onClick={() => a.done(false)}>{t('Cancel')}</Btn></>}>{a.body && <div>{a.body}</div>}</Sheet>; }
 function useLook() {
-  const { repo, lang } = useApp(); const s = repo.settings; useEffect(() => { const h = document.documentElement; h.lang = lang; h.dir = document.dir = lang === 'ur' ? 'rtl' : 'ltr'; h.style.setProperty('--scale', String(s.textSize / 100)); h.dataset.density = s.density; const m = typeof matchMedia !== 'undefined' ? matchMedia('(prefers-color-scheme: dark)') : null; const f = () => { h.dataset.theme = s.theme === 'system' ? (m?.matches ? 'dark' : 'light') : s.theme; }; f(); m?.addEventListener('change', f); return () => m?.removeEventListener('change', f); }, [lang, s.textSize, s.density, s.theme]);
+  const { repo, lang } = useApp(); const s = repo.settings; useLayoutEffect(() => { const h = document.documentElement; h.lang = lang; h.dir = document.dir = lang === 'ur' ? 'rtl' : 'ltr'; h.style.setProperty('--scale', String(s.textSize / 100)); h.dataset.density = s.density; const m = typeof matchMedia !== 'undefined' ? matchMedia('(prefers-color-scheme: dark)') : null; const f = () => { h.dataset.theme = s.theme === 'system' ? (m?.matches ? 'dark' : 'light') : s.theme; }; f(); m?.addEventListener('change', f); return () => m?.removeEventListener('change', f); }, [lang, s.textSize, s.density, s.theme]);
 }
 function Frame() {
   const app = useApp(), { repo, t, add, wide, run, toast, codec, select, selected } = app; useLook(); const r = useRoute(); const here = useHere(); const page = PAGES[r.parts[0]!]; const main = useRef<HTMLElement>(null); const off = useSyncExternalStore(offline.subscribe, offline.get, offline.get); const [drop, setDrop] = useState(false);
