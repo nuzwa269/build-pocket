@@ -30,8 +30,9 @@ export class Host {
   async #run(m: string, a: unknown[]): Promise<unknown> {
     if (!METHODS.has(m)) throw new Error('UnknownMethod');
     // The start result is shared: a second tab asks for it too, and must not start the engine again.
-    if (m === 'start') { if (a[0]) this.#boot = null; return (this.#boot ??= this.engine.start(a[0] as never)); }
-    if (m === 'adopt') { this.#boot = this.engine.adopt(a[0] as never); return this.#boot; }
+    if (m === 'start') { if (a[0]) this.#boot = null; const p = (this.#boot ??= this.engine.start(a[0] as never)); p.catch(() => { if (this.#boot === p) this.#boot = null; }); return p; }
+    // An attempt that fails changes nothing, so it must not become the start result: every later call, a restore too, would repeat its error.
+    if (m === 'adopt') { const before = this.#boot, p = this.engine.adopt(a[0] as never); this.#boot = p.catch(() => before ?? this.engine.start()); return p; }
     if (m !== 'salvage' && m !== 'activeRef') await (this.#boot ??= this.engine.start());
     const fn = (this.engine as unknown as Record<string, (...x: unknown[]) => Promise<unknown>>)[m]!.bind(this.engine);
     if (m in LONG) {
