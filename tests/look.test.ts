@@ -5,4 +5,5 @@ const lum = (h: string) => { const x = h.length === 4 ? [...h.slice(1)].map((c) 
 describe('readable colors', () => {
   it.each([[':root {', 4.5], ["[data-theme='dark'] {", 4.5], ["[data-theme='contrast'] {", 7]] as const)('%s', (sel, min) => { const v = { ...block(':root {'), ...block(sel) }; for (const [a, b] of [['ink', 'bg'], ['ink', 'card'], ['ink', 'sunk'], ['muted', 'card'], ['muted', 'bg'], ['muted', 'sunk'], ['pri-ink', 'pri'], ['soft-ink', 'soft'], ['pri', 'card'], ['warn', 'warn-bg'], ['bad', 'bad-bg'], ['good', 'good-bg'], ['bad', 'card'], ['bg', 'ink']] as const) expect(ratio(v[a]!, v[b]!), `${a} on ${b}`).toBeGreaterThanOrEqual(min); });
   it('touch size and visible focus are set', () => { expect(css).toMatch(/--tap: 44px/); expect(css).toMatch(/:focus-visible \{ outline: 3px/); expect(css).toMatch(/pointer: coarse/); expect(css).toMatch(/prefers-reduced-motion: no-preference/); });
+  it('Urdu titles keep their full height, and the back arrow points the way Urdu is read', () => { expect(css).toMatch(/\.top h1 \{ overflow: clip visible; \}/); expect(css).toMatch(/html\[dir='rtl'\] \.backbtn svg \{ transform: scaleX\(-1\); \}/); });
 });

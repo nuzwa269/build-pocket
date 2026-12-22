@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { go, useApp, useDraft, useRoute } from './ctx';
-import { Badge, Btn, Icon, Input, opt, Sheet, U } from './kit';
+import { Badge, Btn, Icon, Input, opt, Sheet, To, U } from './kit';
 import { addFileClip, addTextClip, classify, findDuplicate, place, type Target, titleFrom, zonePath } from '../domain/ops';
 import { projectName } from '../domain/repo';
 import { admitFiles, type Admitted, type Rejected } from '../media/admit';
@@ -50,7 +50,7 @@ export function CaptureSheet() {
     {!mode && <><div className="addgrid">
       <Btn icon="paste" onClick={paste}>{t('Paste')}</Btn><Btn icon="camera" onClick={() => cam.current?.click()}>{t('Camera')}</Btn><Btn icon="image" onClick={() => pic.current?.click()}>{t('Gallery')}</Btn><Btn icon="file" onClick={() => file.current?.click()}>{t('File')}</Btn>
       <Btn icon="ruler" onClick={() => (p ? goto(`project/${p}/measurements?new=1${target.zoneId ? `&room=${target.zoneId}` : ''}`) : setMode('pickm'))}>{t('Measurement')}</Btn><Btn icon="note" onClick={() => setMode('text')}>{t('Note')}</Btn><Btn icon="order" onClick={() => (p ? goto(`project/${p}/orders?new=1${target.zoneId ? `&room=${target.zoneId}` : ''}`) : setMode('picko'))}>{t('Order')}</Btn><Btn icon="video" onClick={() => goto('video')}>{t('Temporary video')}</Btn></div>
-      <p className="muted small">{p ? <>{t('Saves to')} <U>{projectName(repo.get('project', p)!)}</U>{target.zoneId && <> → <U>{zonePath(repo, target.zoneId)}</U></>}</> : t('Saves to the Inbox. You can sort it later.')}</p>{changed && <Btn onClick={() => setMode('text')}>{t('Continue the unsaved note')}</Btn>}</>}
+      <p className="muted small">{p ? <>{t('Saves to')} <U>{projectName(repo.get('project', p)!)}</U>{target.zoneId && <><To /><U>{zonePath(repo, target.zoneId)}</U></>}</> : t('Saves to the Inbox. You can sort it later.')}</p>{changed && <Btn onClick={() => setMode('text')}>{t('Continue the unsaved note')}</Btn>}</>}
     {(mode === 'pickm' || mode === 'picko') && <><p>{t('A measurement or an order belongs to a project. Which one?')}</p><div className="list">{repo.list('project').filter((x) => !x.d.archived).map((x) => <button type="button" className="item" key={x.id} onClick={() => goto(`project/${x.id}/${mode === 'pickm' ? 'measurements' : 'orders'}?new=1`)}><U>{projectName(x)}</U></button>)}</div>{!repo.list('project').length && <Btn onClick={() => goto('projects?new=1')}>{t('New project')}</Btn>}</>}
     {mode && !mode.startsWith('pick') && <>
       {failed && <div className="note bad" role="alert">{t('Not saved. Your draft is still here. Try again or export it.')}</div>}

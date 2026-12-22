@@ -85,5 +85,5 @@ export function reportData(repo: Repo, pid: string, key: ReportKey, from: string
   }
 }
 export const TXN = { receipt: 'Client payment', refund: 'Refund to client', bill: 'Supplier bill', settlement: 'Bill payment', expense: 'Paid expense', commitment: 'Committed cost', forecast: 'Forecast cost' } as const;
-export function reportDoc(repo: Repo, pid: string, key: ReportKey, from: string, to: string, lang: Lang): Doc { const t = T(lang), d = reportData(repo, pid, key, from, to, lang), name = t(REPORTS.find((r) => r.key === key)!.label); return shell(repo, lang, name, `${pn(repo, pid)} · ${from || to ? `${from || '…'} → ${to || '…'}` : t('All dates')} · ${localDate()}`, name, [d.rows.length ? { t: 'table', name, cols: d.cols, rows: d.rows.map((r) => r.cells), foot: d.foot } : { t: 'p', text: t('No entries.') }]); }
+export function reportDoc(repo: Repo, pid: string, key: ReportKey, from: string, to: string, lang: Lang): Doc { const t = T(lang), d = reportData(repo, pid, key, from, to, lang), name = t(REPORTS.find((r) => r.key === key)!.label); return shell(repo, lang, name, `${pn(repo, pid)} · ${from || to ? `${from || '…'} ${lang === 'ur' ? '←' : '→'} ${to || '…'}` : t('All dates')} · ${localDate()}`, name, [d.rows.length ? { t: 'table', name, cols: d.cols, rows: d.rows.map((r) => r.cells), foot: d.foot } : { t: 'p', text: t('No entries.') }]); }
 

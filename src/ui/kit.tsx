@@ -7,6 +7,8 @@ import type { RecType } from '../core/id';
 
 /** User content: original characters, own direction, isolated from the sentence around it. */
 export const U = ({ children, className = '' }: { children: string | undefined | null; className?: string }) => (children ? <bdi className={`u ${className}`} dir={textDir(children)}>{children}</bdi> : null);
+/** "leads to", pointing the way the line is read. */
+export const To = () => { const { lang } = useApp(); return <>{lang === 'ur' ? ' ← ' : ' → '}</>; };
 export const Ltr = ({ children }: { children: ReactNode }) => <span className="ltr" dir="ltr">{children}</span>;
 export const Money = ({ v, cur }: { v: number | null | undefined; cur: string }) => { const { t } = useApp(); return v == null ? <span className="muted">{t('Unknown')}</span> : <Ltr><span className="num">{fmtMoney(v, cur)}</span></Ltr>; };
 const PATHS: Record<string, string> = {

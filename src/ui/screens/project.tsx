@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react';
 import { go, type Row, useApp, useRoute } from '../ctx';
-import { Badge, Btn, DateText, Empty, FlagNote, Form, Item, Money, opt, Section, Tabs, U, type Vals } from '../kit';
+import { Badge, Btn, DateText, Empty, FlagNote, Form, Item, Money, opt, Section, Tabs, To, U, type Vals } from '../kit';
 import { projectName, isOverdue } from '../../domain/repo';
 import { localDate } from '../../core/text';
 import { ClipBrowser, FlagBadge } from './clips';
@@ -35,7 +35,7 @@ export function ProjectPage() {
     files: () => <ClipBrowser key="files" scope={{ projectId: id }} zone={room} only={isDoc} />, estimates: () => <EstimatesTab projectId={id} />, money: () => <MoneyTab projectId={id} />, workshop: () => <WorkshopTab projectId={id} />, diary: () => <DiaryTab projectId={id} />, present: () => <PresentTab projectId={id} />, reports: () => <ReportsTab projectId={id} />,
   };
   return <div className="stack"><div className="card stack"><div className="row between"><h2><U>{projectName(p)}</U></h2><div className="row tight"><Badge k={p.d.status === 'active' ? 'pri' : ''}>{t(PSTATUS[p.d.status])}</Badge>{p.d.archived && <Badge>{t('Archived')}</Badge>}{late && <Badge k="bad">{t('Overdue')}</Badge>}</div></div>
-    <p className="small">{c && <button type="button" className="btn plain" onClick={() => go(`party/${c.id}`)}><U>{c.d.name}</U></button>}<U>{p.d.site}</U>{p.d.site && ' · '}{t(TRADES.find((x) => x.key === p.d.trade)!.label)}{p.d.startDate && <> · <DateText d={p.d.startDate} /></>}{p.d.dueDate && <> → <DateText d={p.d.dueDate} /></>}</p>{lateWork.length > 0 && <p><Badge k="bad">{t('{n} open items overdue', { n: lateWork.length })}</Badge></p>}
+    <p className="small">{c && <button type="button" className="btn plain" onClick={() => go(`party/${c.id}`)}><U>{c.d.name}</U></button>}<U>{p.d.site}</U>{p.d.site && ' · '}{t(TRADES.find((x) => x.key === p.d.trade)!.label)}{p.d.startDate && <> · <DateText d={p.d.startDate} /></>}{p.d.dueDate && <><To /><DateText d={p.d.dueDate} /></>}</p>{lateWork.length > 0 && <p><Badge k="bad">{t('{n} open items overdue', { n: lateWork.length })}</Badge></p>}
     <div className="row"><Btn onClick={() => setEdit(true)}>{t('Edit')}</Btn><Btn onClick={() => setDup(true)}>{t('Duplicate the structure')}</Btn><Btn onClick={archive}>{p.d.archived ? t('Reopen') : t('Archive')}</Btn><Btn kind="bad" onClick={trash}>{t('Move to Trash')}</Btn></div></div>
     <Tabs tabs={tabs} value={tab} on={nav} label={t('Project sections')} />{room && repo.live('zone', room) && <div className="row"><Badge k="pri"><U>{repo.get('zone', room)!.d.name}</U></Badge><Btn onClick={() => go(`project/${id}/${tab}`)}>{t('Show the whole project')}</Btn></div>}
     <div role="tabpanel">{(body[tab] ?? body.overview)!()}</div>{edit && <ProjectForm p={p} onClose={() => setEdit(false)} />}{dup && <DuplicateProject p={p} onClose={() => setDup(false)} />}</div>;

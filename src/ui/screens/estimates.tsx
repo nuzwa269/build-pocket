@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { go, type Row, useApp, useDraft, useRoute } from '../ctx';
-import { Badge, Btn, DateText, Empty, FlagNote, Form, Input, Item, Money, opt, Section, Sheet, U, type Vals } from '../kit';
+import { Badge, Btn, DateText, Empty, FlagNote, Form, Input, Item, Money, opt, Section, Sheet, To, U, type Vals } from '../kit';
 import { compute, emptyInputs, type Field, FORMULA, type Inputs, lineCost, type Result, tool, TOOLS, unitLabel, CalcError } from '../../domain/calc';
 import { decStr, ratFrom } from '../../core/rational';
 import { boqTotals, issueBoq, issueQuote, acceptQuote, latestRate, lineAmount, newDraft, quoteTotals } from '../../domain/commerce';
@@ -26,7 +26,7 @@ export function EstimatesTab({ projectId }: { projectId: string }) {
     <Section title={t('Quotations')} actions={<Btn onClick={newQuote}>{t('New quotation')}</Btn>}>{qs.length ? <div className="list">{qs.map((q) => { const last = repo.get('quoteRev', q.d.revIds[q.d.revIds.length - 1]); return <Item key={q.id} to={`quote/${q.id}`} title={<U>{`${q.d.number} ${q.d.draft.title}`}</U>} sub={last ? <>{t('Revision')} {last.d.no} · <DateText d={last.d.issuedAt} /></> : t('Draft')} end={q.d.acceptedRevId ? <Badge k="good">{t('Accepted')}</Badge> : last ? <Badge k="pri">{t('Issued')}</Badge> : <Badge>{t('Draft')}</Badge>} />; })}</div> : <p className="muted">{t('No quotation yet.')}</p>}</Section>
     {pick && <Sheet title={t('What do you want to work out?')} onClose={() => setPick(false)}><div className="list">{TOOLS.map((x) => <Item key={x.key} to={`estimate/new/${projectId}/${x.key}`} title={t(x.label)} sub={t(x.about)} />)}</div></Sheet>}</div>;
 }
-const ResultText = ({ l }: { l: Result['lines'][number] }) => { const { t } = useApp(); return <>{t(l.label)} <U>{l.name}</U>: <bdi>{decStr(ratFrom(l.qty))} {unitLabel(l.unit)}</bdi>{l.purchase && <> → <bdi>{l.purchase.count} × {l.purchase.unit === 'box' ? t('box') : l.purchase.unit}</bdi></>}{l.lowerBound && <> ({t('lower bound')})</>}</>; };
+const ResultText = ({ l }: { l: Result['lines'][number] }) => { const { t } = useApp(); return <>{t(l.label)} <U>{l.name}</U>: <bdi>{decStr(ratFrom(l.qty))} {unitLabel(l.unit)}</bdi>{l.purchase && <><To /><bdi>{l.purchase.count} × {l.purchase.unit === 'box' ? t('box') : l.purchase.unit}</bdi></>}{l.lowerBound && <> ({t('lower bound')})</>}</>; };
 export function Worksheet({ projectId, tl, from }: { projectId: string; tl: string; from?: Row<'estimate'> }) {
   const { repo, t, run, toast } = useApp(); const T = tool(tl), s = repo.settings; const [d, set, clear] = useDraft<{ title: string; finish: string; zoneId?: string; materialId?: string; inp: Inputs; sources: string[]; scale: string }>(`ws${from?.id ?? projectId + tl}`, from ? { title: from.d.title, finish: from.d.finish, zoneId: from.d.zoneId, materialId: from.d.materialId, inp: from.d.inputs as Inputs, sources: from.d.sources, scale: '' } : { title: t(T.label), finish: '', inp: emptyInputs(T, s.lengthUnit, s.areaUnit), sources: [], scale: s.scales[0]?.name ?? '' }); const inp = { ...d.inp, scale: s.scales.find((x) => x.name === d.scale) ?? d.inp.scale };
   const out = useMemo(() => { try { return { r: compute(tl, inp) }; } catch (e) { return { e }; } }, [tl, JSON.stringify(inp)]);  
