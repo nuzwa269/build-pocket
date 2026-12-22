@@ -18,11 +18,13 @@ Published the same day (be73d2a): room for tall Urdu letters in one-line fields,
 
 Then (e31f774): room at the side for a first kaf or gaf, the same height for text that mixes Latin and Urdu, room at the top of list rows. Seen whole on the live address in English and Urdu, wide and 500 px.
 
-Ready, not published, two storage fixes:
+Published 2026-12-23 (fe89e85), two storage fixes. The first was seen working on the live address: earlier copy fails, the backup file then opens without a reload, records and licence there after a reload. The second is proven only in the automated test:
 1. Recovery page: after a failed "Open the earlier copy" a backup file did not open either, until a reload. The failed attempt was kept as the start result and every later call repeated its error (`src/storage/host.ts`).
 2. Found on the way: by default the SQLite library deletes the whole database folder when one file cannot be opened at that moment, for example while a closing page still holds it. Shown with the real library on a stand-in for the browser's file storage; never seen happening live. Now switched off (`src/storage/sqliteDriver.ts`).
 
 Neither explains the missing database in the test browser: on the first load after a restart the detail is StoreMissing, so the file pool opened normally and was already empty. Fault 2 would have shown a file access error there. The test browser not keeping these files stays the likely cause, not proven.
+
+Open: the recovery page never shows the update notice, so someone who sees it on an old version gets the new one only after closing every window of the app and opening it again.
 
 ## Next runnable action
 

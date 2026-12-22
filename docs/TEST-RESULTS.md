@@ -75,8 +75,9 @@ Automated, and looked at on the live address in a real browser: project and orde
 | Live, be73d2a: bold Urdu title in the first row of a list | failed: the very top is cut. Passed in e31f774, both languages, wide and 500 px |
 | Live, e31f774: a list whose chosen entry mixes Latin and Urdu | untested |
 | Live, recovery page: backup file right after a failed "Open the earlier copy" | failed once: StoreMissing. The same file opened after a reload |
-| Same order in automated tests, SQLite and IndexedDB | failed before the fix, passed after it. Not published, not yet seen live |
-| One database file busy at start, real SQLite file pool on an in-memory stand-in for OPFS | before: every file deleted. After: nothing deleted, the next start opens it. Not published; in a real browser untested |
+| Same order in automated tests, SQLite and IndexedDB | failed before the fix, passed after it |
+| Same order on the live address, fe89e85 | passed: backup opened without a reload; project, 6 library items with pictures, licence there after a reload |
+| One database file busy at start, real SQLite file pool on an in-memory stand-in for OPFS | before: every file deleted. After: nothing deleted, the next start opens it. Published in fe89e85; in a real browser untested |
 | Live, first load after a full restart of the test browser: error detail | StoreMissing: the files were gone before the app started |
 | Live, be73d2a: update notice, test records, licence, room row at 500 px, Phone and Email heights, larger text box | passed |
 
