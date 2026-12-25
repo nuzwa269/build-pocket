@@ -2,6 +2,17 @@
 
 Last updated 2026-12-22. Version 1.0.0. **R1, R2 and R3 are built. 180 automated tests pass. Live at https://build-pocket-sand.vercel.app/ from commit a09e618 of the owner's GitHub repository (Vercel builds every push to `main`). Checked in a desktop browser; no phone has run it yet.**
 
+## Employees, built 2026-12-25, NOT published (branch `employees`)
+
+Asked for by the owner: any number of employees with name, work, first and last day, pay, attendance by date, days worked and absent, earned, payments by date and month, still to pay. Needs the owner's yes before it goes to `main`.
+
+- Where: Home, Employees and attendance; also More, Add, the File and Tools menus and the side list. Code: `src/domain/staff.ts` (all sums), `src/ui/screens/staff.tsx`.
+- Rules: daily pay = marked days x wage, half day = half, no mark = not paid. Monthly = salary x paid days / days of that month, until today; no mark = paid; absent days taken off or not, chosen per employee. A new pay counts from its own day. Each stretch of pay is rounded once per month.
+- Kept apart from project money and from contacts with the role Worker, so nothing is counted twice. Payments are corrected by a reversal, like the other money entries.
+- One record per person and day (`attendanceId`), so a merge cannot count a day twice.
+- Storage: see `docs/MIGRATIONS.md`. Checked with the code of the live version (fe89e85): its data opens unchanged after the update on both storage types, its backup files open here, and it refuses a file with employees with "Update the app first".
+- Results: see `docs/TEST-RESULTS.md`. Not seen in a real browser or on a phone.
+
 ## Trial and licence key, published 2026-12-22
 
 14 days free, then a key from Coachpro Key Studio. Commit 17a4acf is live. Seen on the live address: update notice, records kept, 14 days left, a key for another device and a changed key refused, English and Urdu. A real Key Studio key for that browser's own device code was accepted and stayed accepted after a reload. Untested: everything on a phone.
@@ -74,6 +85,7 @@ Open: the recovery page never shows the update notice, so someone who sees it on
 | R3 Client view, before and after, portfolio | project `present` | ui-docs (T32), crawl |
 | R3 Sheet layouts | `cutlist/:id` | domain (T30, T31), scenarios |
 | R3 Reports | project `reports` | ui-docs (T37), crawl |
+| Employees, attendance, wages | `employees`, `employees/attendance`, `employee/:id` | staff, ui-staff, crawl |
 | Offline, updates, sharing in | service worker, `share` | sw, offline, dist |
 
 Out of scope by the requirements: synchronization between devices, CAD rendering, AI, remote collaboration.

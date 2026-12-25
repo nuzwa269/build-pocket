@@ -1,4 +1,4 @@
-import { FORMAT_VERSION, type Row, SCHEMA_VERSION } from '../core/schema';
+import { FORMAT_VERSION, type Row, SCHEMA_VERSION, STAFF_SCHEMA } from '../core/schema';
 import { sha256 } from '../core/hash';
 import { assertStorable } from '../media/admit';
 import { assetsOf, projectRows } from './scope';
@@ -17,6 +17,7 @@ const enc = (v: unknown) => new TextEncoder().encode(JSON.stringify(v));
 export const MIME_FILE = 'application/zip';
 const NAMES = /^(?:manifest\.json|settings\.json|records\/\d{5}\.jsonl|assets\/[0-9a-f]{64})$/;
 const countBy = (rows: Row[]) => { const c: Record<string, number> = {}; for (const r of rows) c[r.type] = (c[r.type] ?? 0) + 1; return c; };
+const STAFF = new Set(['employee', 'attendance', 'wagePay']); const staffed = (r: Row) => STAFF.has(r.type) || (r.type === 'tomb' && STAFF.has((r.d as { ofType: string }).ofType));
 const abortable = (s?: AbortSignal) => { if (s?.aborted) throw new BackupError('cancelled'); };
 
 export async function writeBackup(src: ExportSource, scope: Scope, opt: { now?: Date; progress?: Progress; signal?: AbortSignal } = {}): Promise<{ blob: Blob; manifest: Manifest }> {
@@ -38,7 +39,7 @@ export async function writeBackup(src: ExportSource, scope: Scope, opt: { now?: 
   }
   const all = settings ? [...rows, settings] : rows;
   const manifest: Manifest = {
-    format: 'buildpocket', formatVersion: FORMAT_VERSION, schemaVersion: SCHEMA_VERSION, scope: scope.kind, ...(scope.kind === 'project' ? { projectId: scope.projectId } : {}), datasetId: src.datasetId, revision: src.revision,
+    format: 'buildpocket', formatVersion: FORMAT_VERSION, schemaVersion: all.some(staffed) ? STAFF_SCHEMA : SCHEMA_VERSION, scope: scope.kind, ...(scope.kind === 'project' ? { projectId: scope.projectId } : {}), datasetId: src.datasetId, revision: src.revision,
     createdAt: (opt.now ?? new Date()).toISOString(), counts: countBy(all), trash: all.filter((r) => r.deletedAt).length, assets: digests.length, assetBytes: bytes, external: picked.external,
     entries: z.entries.map((e) => (mimes.has(e.name) ? { ...e, mime: mimes.get(e.name)! } : { ...e })),
   };
@@ -54,7 +55,7 @@ export async function openBackup(blob: Blob, opt: { progress?: Progress; signal?
   let m: Manifest;
   try { m = JSON.parse(new TextDecoder().decode(await zip.read('manifest.json'))) as Manifest; } catch (e) { throw e instanceof BackupError ? e : new BackupError('damaged', 'manifest'); }
   if (m.format !== 'buildpocket' || !Array.isArray(m.entries) || (m.scope !== 'full' && m.scope !== 'project')) throw new BackupError('notBackup');
-  if (m.formatVersion > FORMAT_VERSION || m.schemaVersion > SCHEMA_VERSION) throw new BackupError('newerVersion');
+  if (m.formatVersion > FORMAT_VERSION || m.schemaVersion > STAFF_SCHEMA) throw new BackupError('newerVersion');
   if (!(m.schemaVersion >= 1) || typeof m.datasetId !== 'string') throw new BackupError('unsupportedSchema');
   const listed = new Map(m.entries.map((e) => [e.name, e]));
   if (listed.size !== m.entries.length || listed.size + 1 !== zip.entries.size) throw new BackupError('unexpectedPayload');
@@ -77,7 +78,7 @@ export async function openBackup(blob: Blob, opt: { progress?: Progress; signal?
     }
     opt.progress?.(++i, m.entries.length);
   }
-  const migrated = migrateRows(rows, m.schemaVersion);
+  const migrated = migrateRows(rows, Math.min(m.schemaVersion, SCHEMA_VERSION));
   const counts = countBy(rows);
   if (rows.some((r) => !r || typeof r !== 'object') || Object.keys({ ...counts, ...m.counts }).some((k) => counts[k] !== m.counts[k]) || assets.length !== m.assets) throw new BackupError('counts');
   if (m.scope === 'full' && rows.filter((r) => r.type === 'settings').length !== 1) throw new BackupError('counts', 'settings');

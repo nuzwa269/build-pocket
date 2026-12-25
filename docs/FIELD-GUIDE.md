@@ -12,6 +12,8 @@
 
 **Money.** Client payment, paid expense, supplier bill and bill payment are separate entries. Paying a bill does not add a second cost. Mistakes are corrected with Reverse.
 
+**Employees.** Open Employees and attendance on Home. Add everyone who works for you with a daily wage or a monthly salary. Under Attendance mark each person present, half day or absent; one button marks everyone who is left. Each person's page shows days worked and absent, a calendar, what was earned month by month with the sum behind it, every payment with its date, and what is still to pay. Daily pay: a day without a mark is not paid. Monthly salary: it is divided by the days of that month and grows until today; you choose for each person whether absent days are taken off. A raise counts from the day you give and leaves earlier days alone. Wages are not added to project costs, and a project file never contains employees; a full backup does.
+
 **Client files.** Client view and the client copy of a quotation contain only what you ticked. Hand over the file, not your unlocked phone.
 
 **Video.** Never stored. The temporary view ends after 15 minutes (1 to 60 in the same page), when you leave it, or when the screen turns off.

@@ -47,7 +47,7 @@ export class Repo {
   hay(r: Row): string {
     let h = this.#hay.get(r.id); if (h !== undefined) return h;
     const d = r.d as unknown as Record<string, unknown>; const parts: string[] = [];
-    for (const k of ['title', 'name', 'text', 'number', 'site', 'sheet', 'item', 'label', 'description', 'category', 'fileName', 'finish', 'shade', 'color', 'note', 'notes', 'phone', 'email', 'address', 'brand', 'grade', 'remarks', 'reference', 'progress']) if (typeof d[k] === 'string') parts.push(d[k] as string);
+    for (const k of ['title', 'name', 'text', 'number', 'site', 'sheet', 'item', 'label', 'description', 'category', 'fileName', 'finish', 'shade', 'color', 'note', 'notes', 'phone', 'email', 'address', 'brand', 'grade', 'remarks', 'reference', 'progress', 'work']) if (typeof d[k] === 'string') parts.push(d[k] as string);
     if (Array.isArray(d.tags)) parts.push(...(d.tags as string[]));
     h = normalize(parts.join(' \u0001 ')); this.#hay.set(r.id, h); return h;
   }

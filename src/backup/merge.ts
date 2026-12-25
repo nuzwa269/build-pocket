@@ -7,7 +7,7 @@ export interface Conflict { id: string; type: RecType; kind: 'edited' | 'deleted
 export interface NumberClash { id: string; type: RecType; number: string; localId: string; suggest: string }
 export interface MergePlan { add: Row[]; same: number; update: { row: Row; base: number }[]; localNewer: number; conflicts: Conflict[]; clashes: NumberClash[] }
 const NUMBERED = new Set<RecType>(['project', 'order', 'quote']);
-const NEVER_DOUBLE = new Set<RecType>(['txn', 'delivery', 'link', 'flag', 'tomb', 'decision', 'measurementRev', 'drawingRev', 'quoteRev', 'boqRev', 'cutlistRev', 'issuedDoc', 'history']);
+const NEVER_DOUBLE = new Set<RecType>(['txn', 'delivery', 'link', 'flag', 'tomb', 'decision', 'measurementRev', 'drawingRev', 'quoteRev', 'boqRev', 'cutlistRev', 'issuedDoc', 'history', 'employee', 'attendance', 'wagePay']);
 const same = (a: Row, b: Row) => a.rev === b.rev && a.type === b.type && !!a.deletedAt === !!b.deletedAt && canonical(a.d) === canonical(b.d);
 const numberOf = (r: Row) => (r.d as { number?: string }).number ?? '';
 

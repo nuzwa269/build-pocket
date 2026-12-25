@@ -2,6 +2,8 @@ import type { RecType } from './id';
 import type { LocalScale } from './units';
 /** Schema version of the records. Raise only together with an entry in storage/migrate.ts. */
 export const SCHEMA_VERSION = 1;
+/** Written into backup files that hold employees. The other records are the same as in version 1, so nothing is migrated; an app from before employees then asks for an update instead of calling the file broken. The next real change of records is version 3. */
+export const STAFF_SCHEMA = 2;
 export const FORMAT_VERSION = 1;
 
 export type Lang = 'en' | 'ur';
@@ -69,13 +71,21 @@ export interface SavedFilter { name: string; query: unknown }
 export interface Pair { projectId: string; zoneId?: string; viewpoint: string; before?: string; during?: string; after?: string; portfolio?: boolean }
 export interface IssuedDoc { projectId: string; kind: string; title: string; lang: Lang; at: string; asset: string; ext: string; sourceId?: string; revLabel?: string }
 export interface ClientView { projectId: string; title: string; lang: Lang; designIds: string[]; fields: { description: boolean; finish: boolean; dimensions: boolean; price: boolean }; note: string }
+/** What someone is paid from a day on. The first entry counts from the start, whatever its `from` says. */
+export interface PayTerm { from: string; basis: 'daily' | 'monthly'; rate: number; /** monthly only: absent days are taken off the salary */ cut: boolean }
+export interface Employee { name: string; work: string; phone: string; from: string; to?: string; currency: string; pay: PayTerm[]; note: string }
+export type Mark = 'present' | 'half' | 'absent';
+/** One day of one person. The id is made from both, so the same day can never be counted twice. */
+export interface Attendance { employeeId: string; date: string; mark: Mark; note: string }
+/** Money given to an employee. It is separate from the money of projects and is never added to it. */
+export interface WagePay { employeeId: string; amount: number; currency: string; date: string; method: string; note: string; reversalOf?: string; reversedBy?: string }
 export interface Tomb { of: string; ofType: RecType; projectId?: string }
 
 export interface DataMap {
   settings: Settings; project: Project; zone: Zone; folder: Folder; party: Party; clip: Clip; link: Link; privateNote: PrivateNote; history: History; design: Design; annotation: Annotation;
   drawing: Drawing; drawingRev: DrawingRev; measurement: Measurement; measurementRev: MeasurementRev; order: Order; flag: Flag; decision: Decision; material: Material; rate: Rate; estimate: Estimate;
   boq: Boq; boqRev: BoqRev; quote: Quote; quoteRev: QuoteRev; change: Change; txn: Txn; delivery: Delivery; visit: Visit; cutlist: Cutlist; cutlistRev: CutlistRev; layout: LayoutDoc; task: Task;
-  savedFilter: SavedFilter; pair: Pair; issuedDoc: IssuedDoc; clientView: ClientView; tomb: Tomb;
+  savedFilter: SavedFilter; pair: Pair; issuedDoc: IssuedDoc; clientView: ClientView; employee: Employee; attendance: Attendance; wagePay: WagePay; tomb: Tomb;
 }
 /** One stored record. `lin` holds content hashes of earlier revisions, so a merge can tell "newer" from "diverged". */
 export interface Row<T extends RecType = RecType> { id: string; type: T; rev: number; createdAt: string; updatedAt: string; deletedAt?: string | null; h: string; lin: string[]; d: DataMap[T] }
@@ -89,7 +99,7 @@ export const SETTINGS_ID = 'set_00000000000000000000';
 /** Types whose content never changes after creation except for the listed bookkeeping keys. */
 export const IMMUTABLE: Partial<Record<RecType, string[]>> = {
   drawingRev: ['status', 'issuedAt', 'everIssued', 'log', 'preview'], measurementRev: ['status', 'working', 'marker'], history: [], boqRev: [], quoteRev: ['superseded'], cutlistRev: ['superseded'],
-  issuedDoc: [], txn: ['reversedBy', 'note'], delivery: ['reversedBy', 'note'], decision: [], estimate: ['status'], rate: [],
+  issuedDoc: [], txn: ['reversedBy', 'note'], delivery: ['reversedBy', 'note'], wagePay: ['reversedBy', 'note'], decision: [], estimate: ['status'], rate: [],
 };
 /** Types that keep a restorable copy of the previous content on every edit. */
 export const WITH_HISTORY = new Set<RecType>(['clip', 'project', 'party', 'order', 'design', 'annotation', 'material', 'cutlist', 'boq', 'visit']);

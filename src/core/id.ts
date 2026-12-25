@@ -5,7 +5,7 @@ export const PREFIX = {
   measurement: 'mea', measurementRev: 'mrv', order: 'ord', flag: 'flg', decision: 'dec', material: 'mat', rate: 'rat',
   estimate: 'est', boq: 'boq', boqRev: 'bqr', quote: 'quo', quoteRev: 'qrv', change: 'chg', txn: 'txn', delivery: 'dlv',
   visit: 'vis', cutlist: 'cut', cutlistRev: 'crv', layout: 'lay', task: 'tsk', savedFilter: 'flt', pair: 'par',
-  issuedDoc: 'doc', clientView: 'cvw', tomb: 'tmb',
+  issuedDoc: 'doc', clientView: 'cvw', employee: 'emp', attendance: 'att', wagePay: 'wag', tomb: 'tmb',
 } as const;
 export type RecType = keyof typeof PREFIX;
 

@@ -166,7 +166,7 @@ export function recordDelivery(repo: Repo, tx: Tx, orderId: string, d: { date: s
   return tx.create('delivery', { projectId: o.d.projectId, orderId, ...d, lines });
 }
 /** Corrections never edit the original: they add a dated, linked reversal. */
-export function reverse(repo: Repo, tx: Tx, type: 'txn' | 'delivery', id: string, note: string) {
+export function reverse(repo: Repo, tx: Tx, type: 'txn' | 'delivery' | 'wagePay', id: string, note: string) {
   const r = repo.get(type, id)!; if (r.d.reversedBy || r.d.reversalOf) throw new RuleError('alreadyReversed');
   if (type === 'txn' && repo.list('txn').some((t) => (t.d.billId === id || t.d.refundOf === id) && !t.d.reversedBy && !t.d.reversalOf)) throw new RuleError('hasSettlement');
   const n = tx.create(type, { ...r.d, date: localDate(), note, reversalOf: id } as never); tx.update(type, id, { reversedBy: n.id } as never); return n;
@@ -198,7 +198,7 @@ export function restoreFromTrash(repo: Repo, tx: Tx, id: string): 'original' | '
   const alive = links.filter((l) => repo.live('project', l.d.projectId)); for (const l of links) if (!alive.includes(l)) tx.trash(l.id); else if (l.d.zoneId && !repo.live('zone', l.d.zoneId)) tx.update('link', l.id, { zoneId: undefined });
   return alive.length || !links.length ? 'original' : 'inbox';
 }
-const OWNED: Partial<Record<string, string[]>> = { clip: ['link', 'annotation', 'privateNote', 'history', 'design'], drawing: ['drawingRev'], measurement: ['measurementRev'], order: ['delivery'], cutlist: ['cutlistRev', 'layout'], boq: ['boqRev'], quote: ['quoteRev'], material: ['rate', 'privateNote'], party: ['privateNote'], zone: ['link'] };
+const OWNED: Partial<Record<string, string[]>> = { clip: ['link', 'annotation', 'privateNote', 'history', 'design'], drawing: ['drawingRev'], measurement: ['measurementRev'], order: ['delivery'], cutlist: ['cutlistRev', 'layout'], boq: ['boqRev'], quote: ['quoteRev'], material: ['rate', 'privateNote'], party: ['privateNote'], zone: ['link'], employee: ['attendance', 'wagePay'] };
 /** What a purge would remove along with the record, and what still depends on it and so blocks the purge. */
 export function purgePlan(repo: Repo, ids: string[]): { remove: Row[]; blockers: Row[] } {
   const rm = new Map<string, Row>(); const q = ids.map((i) => repo.rows.get(i)).filter((r): r is Row => !!r);

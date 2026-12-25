@@ -129,6 +129,14 @@ Corrected in a09e618 and seen correct on the live address the same day, again af
 
 The app's update notice, seen twice on the live address: the new version waited until "Update now" was pressed, and the test records were still there afterwards (T23, live).
 
+## Employees, 2026-12-25 (branch `employees`, not published)
+
+254 automated tests pass, 3 run only on request; lint and build clean. New: sums for daily and monthly pay, short and long months, joining and leaving, raises, advances, reversals; one record per day on both storage types, backup, merge and restore; the screens in English and Urdu, narrow and wide. The page crawl presses every control of the new pages too.
+
+Run once against the code of the live version fe89e85, not part of the suite: data made by it opens unchanged after the update (SQLite and IndexedDB, attachments included); its backup file restores with every record; it refuses a backup with employees with "Update the app first"; it still starts on data that holds employees. The backup file made by the live app on 2026-12-22 opens.
+
+The look was checked only with a print renderer at 412 px, which is an approximation. Untested: a real browser, any phone.
+
 ## Devices
 
 | Device | Browser mode | Installed | Notes |
